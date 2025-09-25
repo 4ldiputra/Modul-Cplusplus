@@ -1,0 +1,442 @@
+<section class="section">
+    <h2>10. Algoritma Sorting & Searching</h2>
+
+    <h3>10.1 Algoritma Sorting</h3>
+
+    <h4>1. Bubble Sort</h4>
+    <div class="highlight">
+        <p>Bubble Sort membandingkan elemen yang berdekatan dan menukar posisinya jika elemen pertama lebih besar dari elemen kedua.</p>
+    </div>
+
+    <div class="code-block">void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        for (int j = 0; j < n-i-1; j++) {
+            if (arr[j] > arr[j+1]) {
+                // Swap elements
+                int temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+}</div>
+
+    <h4>2. Selection Sort</h4>
+    <div class="code-block">void selectionSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        int minIdx = i;
+        for (int j = i+1; j < n; j++) {
+            if (arr[j] < arr[minIdx]) {
+                minIdx = j;
+            }
+        }
+        // Swap minimum element with first element
+        int temp = arr[minIdx];
+        arr[minIdx] = arr[i];
+        arr[i] = temp;
+    }
+}</div>
+
+    <h4>3. Insertion Sort</h4>
+    <div class="code-block">void insertionSort(int arr[], int n) {
+    for (int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j = j - 1;
+        }
+        arr[j + 1] = key;
+    }
+}</div>
+
+    <h3>10.2 Algoritma Searching</h3>
+
+    <h4>1. Linear Search</h4>
+    <div class="highlight">
+        <p>Linear Search memeriksa setiap elemen dalam array secara berurutan hingga menemukan elemen yang dicari.</p>
+    </div>
+
+    <div class="code-block">int linearSearch(int arr[], int n, int target) {
+    for (int i = 0; i < n; i++) {
+        if (arr[i] == target) {
+            return i; // Return index if found
+        }
+    }
+    return -1; // Return -1 if not found
+}</div>
+
+    <h4>2. Binary Search</h4>
+    <div class="highlight">
+        <p>Binary Search bekerja pada array yang sudah terurut dengan membagi array menjadi dua bagian secara berulang.</p>
+    </div>
+
+    <div class="code-block">int binarySearch(int arr[], int low, int high, int target) {
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        
+        if (arr[mid] == target)
+            return mid;
+        else if (arr[mid] < target)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return -1; // Element not found
+}</div>
+
+    <h4>Contoh Program Lengkap</h4>
+    <div class="code-block">#include <iostream>
+
+// Bubble Sort implementation
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n-1; i++) {
+        for (int j = 0; j < n-i-1; j++) {
+            if (arr[j] > arr[j+1]) {
+                int temp = arr[j];
+                arr[j] = arr[j+1];
+                arr[j+1] = temp;
+            }
+        }
+    }
+}
+
+// Binary Search implementation
+int binarySearch(int arr[], int low, int high, int target) {
+    while (low <= high) {
+        int mid = low + (high - low) / 2;
+        
+        if (arr[mid] == target)
+            return mid;
+        else if (arr[mid] < target)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return -1;
+}
+
+// Function to display array
+void displayArray(int arr[], int n) {
+    for (int i = 0; i < n; i++) {
+        std::cout << arr[i] << " ";
+    }
+    std::cout << std::endl;
+}
+
+int main() {
+    int arr[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = sizeof(arr) / sizeof(arr[0]);
+    
+    std::cout << "Original array: ";
+    displayArray(arr, n);
+    
+    // Sort the array
+    bubbleSort(arr, n);
+    
+    std::cout << "Sorted array: ";
+    displayArray(arr, n);
+    
+    // Search for an element
+    int target = 25;
+    int result = binarySearch(arr, 0, n-1, target);
+    
+    if (result != -1) {
+        std::cout << "Element " << target << " found at index " << result << std::endl;
+    } else {
+        std::cout << "Element " << target << " not found" << std::endl;
+    }
+    
+    return 0;
+}</div>
+
+    <h3>10.3 Perbandingan Algoritma Sorting</h3>
+
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Algoritma</th>
+                <th>Time Complexity (Average)</th>
+                <th>Space Complexity</th>
+                <th>Stable</th>
+            </tr>
+            <tr>
+                <td>Bubble Sort</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td>Selection Sort</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>No</td>
+            </tr>
+            <tr>
+                <td>Insertion Sort</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>Yes</td>
+            </tr>
+        </table>
+    </div>
+
+    <h3>10.4 Program Interaktif Sorting & Searching</h3>
+
+    <div class="code-block">#include <iostream>
+#include <vector>
+using namespace std;
+
+class SortingSearching {
+private:
+    vector<int> data;
+    
+public:
+    void inputData() {
+        int n;
+        cout << "Masukkan jumlah elemen: ";
+        cin >> n;
+        
+        data.clear();
+        cout << "Masukkan " << n << " elemen:" << endl;
+        for (int i = 0; i < n; i++) {
+            int value;
+            cin >> value;
+            data.push_back(value);
+        }
+    }
+    
+    void displayData() {
+        cout << "Data: ";
+        for (int value : data) {
+            cout << value << " ";
+        }
+        cout << endl;
+    }
+    
+    void bubbleSort() {
+        int n = data.size();
+        for (int i = 0; i < n-1; i++) {
+            for (int j = 0; j < n-i-1; j++) {
+                if (data[j] > data[j+1]) {
+                    swap(data[j], data[j+1]);
+                }
+            }
+        }
+        cout << "Data berhasil diurutkan dengan Bubble Sort!" << endl;
+    }
+    
+    void selectionSort() {
+        int n = data.size();
+        for (int i = 0; i < n-1; i++) {
+            int minIdx = i;
+            for (int j = i+1; j < n; j++) {
+                if (data[j] < data[minIdx]) {
+                    minIdx = j;
+                }
+            }
+            swap(data[i], data[minIdx]);
+        }
+        cout << "Data berhasil diurutkan dengan Selection Sort!" << endl;
+    }
+    
+    void linearSearch() {
+        int target;
+        cout << "Masukkan nilai yang dicari: ";
+        cin >> target;
+        
+        for (int i = 0; i < data.size(); i++) {
+            if (data[i] == target) {
+                cout << "Nilai " << target << " ditemukan di index " << i << endl;
+                return;
+            }
+        }
+        cout << "Nilai " << target << " tidak ditemukan!" << endl;
+    }
+    
+    void binarySearch() {
+        int target;
+        cout << "Masukkan nilai yang dicari: ";
+        cin >> target;
+        
+        int left = 0, right = data.size() - 1;
+        
+        while (left <= right) {
+            int mid = left + (right - left) / 2;
+            
+            if (data[mid] == target) {
+                cout << "Nilai " << target << " ditemukan di index " << mid << endl;
+                return;
+            }
+            
+            if (data[mid] < target) {
+                left = mid + 1;
+            } else {
+                right = mid - 1;
+            }
+        }
+        cout << "Nilai " << target << " tidak ditemukan!" << endl;
+    }
+    
+    void showMenu() {
+        cout << "\n=== SORTING & SEARCHING MENU ===" << endl;
+        cout << "1. Input Data" << endl;
+        cout << "2. Tampilkan Data" << endl;
+        cout << "3. Bubble Sort" << endl;
+        cout << "4. Selection Sort" << endl;
+        cout << "5. Linear Search" << endl;
+        cout << "6. Binary Search (Data harus terurut)" << endl;
+        cout << "0. Keluar" << endl;
+        cout << "Pilihan: ";
+    }
+};
+
+int main() {
+    SortingSearching ss;
+    int choice;
+    
+    do {
+        ss.showMenu();
+        cin >> choice;
+        
+        switch (choice) {
+            case 1:
+                ss.inputData();
+                break;
+            case 2:
+                ss.displayData();
+                break;
+            case 3:
+                ss.bubbleSort();
+                break;
+            case 4:
+                ss.selectionSort();
+                break;
+            case 5:
+                ss.linearSearch();
+                break;
+            case 6:
+                ss.binarySearch();
+                break;
+            case 0:
+                cout << "Terima kasih!" << endl;
+                break;
+            default:
+                cout << "Pilihan tidak valid!" << endl;
+        }
+    } while (choice != 0);
+    
+    return 0;
+}</div>
+
+    <h3>10.5 Quick Sort (Bonus)</h3>
+    <div class="code-block">int partition(int arr[], int low, int high) {
+    int pivot = arr[high];
+    int i = (low - 1);
+    
+    for (int j = low; j <= high - 1; j++) {
+        if (arr[j] < pivot) {
+            i++;
+            swap(arr[i], arr[j]);
+        }
+    }
+    swap(arr[i + 1], arr[high]);
+    return (i + 1);
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low < high) {
+        int pi = partition(arr, low, high);
+        
+        quickSort(arr, low, pi - 1);
+        quickSort(arr, pi + 1, high);
+    }
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li>Implementasikan algoritma sorting dan searching dalam program</li>
+            <li>Bandingkan performa algoritma sorting yang berbeda</li>
+            <li><strong>SOAL:</strong> Buatlah program yang memungkinkan pengguna memilih algoritma sorting dan searching yang ingin digunakan</li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Tantangan Algoritma</h4>
+        <ul>
+            <li><strong>SOAL 1:</strong> Implementasikan Merge Sort dan bandingkan performanya dengan Quick Sort</li>
+            <li><strong>SOAL 2:</strong> Buatlah program yang dapat mengurutkan data mahasiswa berdasarkan nama, NIM, atau IPK</li>
+            <li><strong>SOAL 3:</strong> Implementasikan algoritma pencarian interpolation search</li>
+            <li><strong>SOAL KOMPLEKS:</strong> Buatlah sistem database sederhana yang dapat:
+                <ul>
+                    <li>Menyimpan data dalam array</li>
+                    <li>Mengurutkan data berdasarkan field tertentu</li>
+                    <li>Mencari data dengan berbagai metode</li>
+                    <li>Menampilkan statistik performa algoritma</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <h3>10.6 Analisis Kompleksitas</h3>
+    
+    <div class="highlight">
+        <h4>Big O Notation:</h4>
+        <ul>
+            <li><strong>O(1)</strong> - Constant time</li>
+            <li><strong>O(log n)</strong> - Logarithmic time</li>
+            <li><strong>O(n)</strong> - Linear time</li>
+            <li><strong>O(n log n)</strong> - Linearithmic time</li>
+            <li><strong>O(n²)</strong> - Quadratic time</li>
+        </ul>
+    </div>
+
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Algoritma</th>
+                <th>Best Case</th>
+                <th>Average Case</th>
+                <th>Worst Case</th>
+                <th>Kapan Digunakan</th>
+            </tr>
+            <tr>
+                <td>Linear Search</td>
+                <td>O(1)</td>
+                <td>O(n)</td>
+                <td>O(n)</td>
+                <td>Data tidak terurut</td>
+            </tr>
+            <tr>
+                <td>Binary Search</td>
+                <td>O(1)</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+                <td>Data terurut</td>
+            </tr>
+            <tr>
+                <td>Bubble Sort</td>
+                <td>O(n)</td>
+                <td>O(n²)</td>
+                <td>O(n²)</td>
+                <td>Data kecil, mudah dipahami</td>
+            </tr>
+            <tr>
+                <td>Selection Sort</td>
+                <td>O(n²)</td>
+                <td>O(n²)</td>
+                <td>O(n²)</td>
+                <td>Memory terbatas</td>
+            </tr>
+            <tr>
+                <td>Insertion Sort</td>
+                <td>O(n)</td>
+                <td>O(n²)</td>
+                <td>O(n²)</td>
+                <td>Data hampir terurut</td>
+            </tr>
+        </table>
+    </div>
+</section>

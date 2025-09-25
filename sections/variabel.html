@@ -1,0 +1,147 @@
+<section class="section">
+    <h2>2. Variabel dan Tipe Data</h2>
+    
+    <h3>2.1 Pengenalan Variabel</h3>
+    
+    <div class="highlight">
+        <p><strong>Variabel</strong> adalah suatu lokasi di memori yang diberi nama dan digunakan untuk menyimpan data. Variabel memiliki tipe data yang menentukan jenis data yang dapat disimpan di dalamnya.</p>
+    </div>
+
+    <h4>Deklarasi Variabel</h4>
+    <div class="code-block">int angka;          // Deklarasi
+double pi;          // Deklarasi</div>
+
+    <h4>Inisialisasi Variabel</h4>
+    <div class="code-block">int angka = 10;         // Inisialisasi saat deklarasi
+double pi = 3.14159;    // Inisialisasi saat deklarasi
+
+// Inisialisasi terpisah
+int x;
+x = 20;</div>
+
+    <h3>2.2 Tipe Data Dasar</h3>
+
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Tipe Data</th>
+                <th>Kegunaan</th>
+                <th>Contoh</th>
+            </tr>
+            <tr>
+                <td>int</td>
+                <td>Bilangan bulat</td>
+                <td>10, -5, 0</td>
+            </tr>
+            <tr>
+                <td>float</td>
+                <td>Bilangan desimal (presisi rendah)</td>
+                <td>3.14f</td>
+            </tr>
+            <tr>
+                <td>double</td>
+                <td>Bilangan desimal (presisi ganda)</td>
+                <td>3.14159</td>
+            </tr>
+            <tr>
+                <td>char</td>
+                <td>Karakter tunggal</td>
+                <td>'A', 'L'</td>
+            </tr>
+            <tr>
+                <td>bool</td>
+                <td>Nilai kebenaran</td>
+                <td>true, false</td>
+            </tr>
+        </table>
+    </div>
+
+    <h4>Contoh Penggunaan Variabel dan Tipe Data</h4>
+    <div class="code-block">#include <iostream>
+
+int main() {
+    // Tipe data berbagai jenis
+    int umur = 25;
+    float nilaiFloat = 3.14f;
+    double tinggi = 175.5;
+    char jenisKelamin = 'L';
+    bool isSunny = true;
+
+    // Menampilkan nilai variabel
+    std::cout << "Umur: " << umur << std::endl;
+    std::cout << "Nilai Float: " << nilaiFloat << std::endl;
+    std::cout << "Tinggi: " << tinggi << std::endl;
+    std::cout << "Jenis Kelamin: " << jenisKelamin << std::endl;
+    std::cout << "Cuaca Cerah? " << std::boolalpha << isSunny << std::endl;
+
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li>Implementasikan berbagai tipe data dalam program</li>
+            <li><strong>SOAL:</strong> Buatlah program yang mendeklarasikan dan menginisialisasi variabel dengan semua tipe data dasar</li>
+        </ul>
+    </div>
+
+    <h3>2.3 Ukuran Memori Tipe Data</h3>
+    
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Tipe Data</th>
+                <th>Ukuran (bytes)</th>
+                <th>Range</th>
+            </tr>
+            <tr>
+                <td>char</td>
+                <td>1</td>
+                <td>-128 to 127</td>
+            </tr>
+            <tr>
+                <td>int</td>
+                <td>4</td>
+                <td>-2,147,483,648 to 2,147,483,647</td>
+            </tr>
+            <tr>
+                <td>float</td>
+                <td>4</td>
+                <td>±3.4e-38 to ±3.4e38</td>
+            </tr>
+            <tr>
+                <td>double</td>
+                <td>8</td>
+                <td>±1.7e-308 to ±1.7e308</td>
+            </tr>
+            <tr>
+                <td>bool</td>
+                <td>1</td>
+                <td>true or false</td>
+            </tr>
+        </table>
+    </div>
+
+    <h4>Program untuk Memeriksa Ukuran Tipe Data</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Ukuran tipe data dalam bytes:" << endl;
+    cout << "char: " << sizeof(char) << endl;
+    cout << "int: " << sizeof(int) << endl;
+    cout << "float: " << sizeof(float) << endl;
+    cout << "double: " << sizeof(double) << endl;
+    cout << "bool: " << sizeof(bool) << endl;
+    
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek Lanjutan</h4>
+        <ul>
+            <li><strong>SOAL 1:</strong> Buatlah program yang menghitung luas lingkaran menggunakan variabel radius (double) dan konstanta PI</li>
+            <li><strong>SOAL 2:</strong> Buat program konversi suhu dari Celsius ke Fahrenheit dan Kelvin</li>
+        </ul>
+    </div>
+</section>

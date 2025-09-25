@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Pemrograman Dasar C++</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-box">
+            <h2>Akses Modul Pemrograman C++</h2>
+            <p>Masukkan kode akses untuk melanjutkan pembelajaran</p>
+            <input type="password" id="accessCode" placeholder="Masukkan kode akses..." maxlength="20">
+            <button onclick="checkAccess()" class="login-btn">Masuk</button>
+            <div id="errorMessage" class="error-message">Kode akses tidak valid!</div>
+            <div class="login-hint">
+                <small>Hint: Kode terdiri dari 12 karakter (CPP + tahun + kata kunci)</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="container" style="display: none;">
+        <header>
+            <h1>Modul Pemrograman Dasar C++</h1>
+            <p class="subtitle">Panduan Lengkap Belajar C++ dari Dasar hingga Mahir</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText">Progress: 0% (0/11)</p>
+        </header>
+
+        <nav class="navigation">
+            <div class="nav-grid">
+                <button class="nav-item active" onclick="loadSection('pengenalan')">1. Pengenalan C++</button>
+                <button class="nav-item" onclick="loadSection('variabel')">2. Variabel & Tipe Data</button>
+                <button class="nav-item" onclick="loadSection('operator')">3. Operator</button>
+                <button class="nav-item" onclick="loadSection('percabangan')">4. Percabangan</button>
+                <button class="nav-item" onclick="loadSection('perulangan')">5. Perulangan</button>
+                <button class="nav-item" onclick="loadSection('array')">6. Array & String</button>
+                <button class="nav-item" onclick="loadSection('struct')">7. Struktur (Struct)</button>
+                <button class="nav-item" onclick="loadSection('enum')">8. Enumerasi (Enum)</button>
+                <button class="nav-item" onclick="loadSection('fungsi')">9. Fungsi & Prosedur</button>
+                <button class="nav-item" onclick="loadSection('algoritma')">10. Sorting & Searching</button>
+                <button class="nav-item" onclick="loadSection('proyek')">11. Proyek Akhir</button>
+            </div>
+        </nav>
+
+        <main class="content" id="contentArea">
+            <!-- Content will be loaded here dynamically -->
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Modul Pemrograman Dasar C++. Dibuat dengan ❤️ untuk pembelajaran.</p>
+            <p>Selamat belajar dan semoga sukses!</p>
+        </footer>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

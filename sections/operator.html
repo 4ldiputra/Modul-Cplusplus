@@ -1,0 +1,274 @@
+<section class="section">
+    <h2>3. Operator</h2>
+
+    <h3>3.1 Operator Aritmatika</h3>
+
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Operator</th>
+                <th>Nama</th>
+                <th>Contoh</th>
+                <th>Hasil</th>
+            </tr>
+            <tr>
+                <td>+</td>
+                <td>Penjumlahan</td>
+                <td>5 + 3</td>
+                <td>8</td>
+            </tr>
+            <tr>
+                <td>-</td>
+                <td>Pengurangan</td>
+                <td>5 - 3</td>
+                <td>2</td>
+            </tr>
+            <tr>
+                <td>*</td>
+                <td>Perkalian</td>
+                <td>5 * 3</td>
+                <td>15</td>
+            </tr>
+            <tr>
+                <td>/</td>
+                <td>Pembagian</td>
+                <td>10 / 2</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>%</td>
+                <td>Modulo (sisa bagi)</td>
+                <td>8 % 3</td>
+                <td>2</td>
+            </tr>
+        </table>
+    </div>
+
+    <h4>Contoh Program Operator Aritmatika</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 12, b = 5;
+
+    cout << "=== Operator Aritmatika ===" << endl;
+    cout << "a + b = " << (a + b) << endl;  // Penjumlahan
+    cout << "a - b = " << (a - b) << endl;  // Pengurangan
+    cout << "a * b = " << (a * b) << endl;  // Perkalian
+    cout << "a / b = " << (a / b) << endl;  // Pembagian (integer)
+    cout << "a % b = " << (a % b) << endl;  // Sisa bagi
+
+    return 0;
+}</div>
+
+    <h3>3.2 Operator Perbandingan</h3>
+
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Operator</th>
+                <th>Nama</th>
+                <th>Contoh</th>
+            </tr>
+            <tr>
+                <td>==</td>
+                <td>Sama dengan</td>
+                <td>a == b</td>
+            </tr>
+            <tr>
+                <td>!=</td>
+                <td>Tidak sama dengan</td>
+                <td>a != b</td>
+            </tr>
+            <tr>
+                <td>&lt;</td>
+                <td>Kurang dari</td>
+                <td>a &lt; b</td>
+            </tr>
+            <tr>
+                <td>&gt;</td>
+                <td>Lebih besar dari</td>
+                <td>a &gt; b</td>
+            </tr>
+            <tr>
+                <td>&lt;=</td>
+                <td>Kurang dari atau sama dengan</td>
+                <td>a &lt;= b</td>
+            </tr>
+            <tr>
+                <td>&gt;=</td>
+                <td>Lebih besar atau sama dengan</td>
+                <td>a &gt;= b</td>
+            </tr>
+        </table>
+    </div>
+
+    <h4>Contoh Program Operator Perbandingan</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int a = 8, b = 10;
+
+    cout << "=== Operator Perbandingan ===" << endl;
+    cout << "a == b : " << (a == b) << endl;
+    cout << "a != b : " << (a != b) << endl;
+    cout << "a > b  : " << (a > b) << endl;
+    cout << "a < b  : " << (a < b) << endl;
+    cout << "a >= b : " << (a >= b) << endl;
+    cout << "a <= b : " << (a <= b) << endl;
+
+    return 0;
+}</div>
+
+    <h3>3.3 Operator Logika</h3>
+
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Operator</th>
+                <th>Nama</th>
+                <th>Hasil</th>
+            </tr>
+            <tr>
+                <td>&&</td>
+                <td>AND</td>
+                <td>true jika kedua kondisi true</td>
+            </tr>
+            <tr>
+                <td>||</td>
+                <td>OR</td>
+                <td>true jika salah satu kondisi true</td>
+            </tr>
+            <tr>
+                <td>!</td>
+                <td>NOT</td>
+                <td>Membalikkan nilai kebenaran</td>
+            </tr>
+        </table>
+    </div>
+
+    <h4>Contoh Program Operator Logika</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    bool x = true, y = false;
+
+    cout << "=== Operator Logika ===" << endl;
+    cout << "x && y : " << (x && y) << endl; // AND
+    cout << "x || y : " << (x || y) << endl; // OR
+    cout << "!x     : " << (!x) << endl;     // NOT
+    cout << "!y     : " << (!y) << endl;
+
+    return 0;
+}</div>
+
+    <h4>Contoh Program Kalkulator Sederhana</h4>
+    <div class="code-block">#include <iostream>
+
+int main() {
+    double num1, num2;
+    
+    // Input
+    std::cout << "Enter first number: ";
+    std::cin >> num1;
+    std::cout << "Enter second number: ";
+    std::cin >> num2;
+    
+    // Operasi Aritmatika
+    double sum = num1 + num2;
+    double difference = num1 - num2;
+    double product = num1 * num2;
+    double quotient = num1 / num2;
+    
+    // Output
+    std::cout << "Sum: " << sum << std::endl;
+    std::cout << "Difference: " << difference << std::endl;
+    std::cout << "Product: " << product << std::endl;
+    std::cout << "Quotient: " << quotient << std::endl;
+    
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li>Buat program sederhana yang menggunakan operator-operator tersebut</li>
+            <li>Implementasikan operator logika dalam program kontrol aliran</li>
+            <li><strong>SOAL:</strong> Buatlah program yang menentukan apakah sebuah bilangan adalah bilangan genap atau ganjil</li>
+        </ul>
+    </div>
+
+    <h3>3.4 Operator Assignment</h3>
+    
+    <div class="table-responsive">
+        <table>
+            <tr>
+                <th>Operator</th>
+                <th>Contoh</th>
+                <th>Setara dengan</th>
+            </tr>
+            <tr>
+                <td>=</td>
+                <td>x = 5</td>
+                <td>x = 5</td>
+            </tr>
+            <tr>
+                <td>+=</td>
+                <td>x += 3</td>
+                <td>x = x + 3</td>
+            </tr>
+            <tr>
+                <td>-=</td>
+                <td>x -= 3</td>
+                <td>x = x - 3</td>
+            </tr>
+            <tr>
+                <td>*=</td>
+                <td>x *= 3</td>
+                <td>x = x * 3</td>
+            </tr>
+            <tr>
+                <td>/=</td>
+                <td>x /= 3</td>
+                <td>x = x / 3</td>
+            </tr>
+        </table>
+    </div>
+
+    <h4>Operator Increment dan Decrement</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int x = 5;
+    
+    cout << "Nilai awal x = " << x << endl;
+    
+    // Pre-increment
+    cout << "++x = " << ++x << endl; // x menjadi 6
+    
+    // Post-increment
+    cout << "x++ = " << x++ << endl; // menampilkan 6, x menjadi 7
+    cout << "x sekarang = " << x << endl;
+    
+    // Pre-decrement
+    cout << "--x = " << --x << endl; // x menjadi 6
+    
+    // Post-decrement
+    cout << "x-- = " << x-- << endl; // menampilkan 6, x menjadi 5
+    cout << "x akhir = " << x << endl;
+    
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek Lanjutan</h4>
+        <ul>
+            <li><strong>SOAL 1:</strong> Buatlah program yang menghitung BMI (Body Mass Index) dengan rumus: BMI = berat / (tinggi * tinggi)</li>
+            <li><strong>SOAL 2:</strong> Buat program yang memeriksa apakah sebuah tahun adalah tahun kabisat</li>
+            <li><strong>SOAL 3:</strong> Implementasikan program untuk menentukan grade berdasarkan nilai dengan operator logika</li>
+        </ul>
+    </div>
+</section>

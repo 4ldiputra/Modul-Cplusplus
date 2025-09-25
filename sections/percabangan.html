@@ -1,0 +1,251 @@
+<section class="section">
+    <h2>4. Percabangan</h2>
+
+    <h3>4.1 IF, ELSE IF, ELSE</h3>
+    
+    <div class="highlight">
+        <p>Percabangan digunakan untuk membuat keputusan dalam program berdasarkan kondisi tertentu.</p>
+    </div>
+
+    <h4>Struktur Dasar Percabangan IF-ELSE</h4>
+    <div class="code-block">if (kondisi) {
+    // Kode yang dijalankan jika kondisi true
+} else {
+    // Kode yang dijalankan jika kondisi false
+}</div>
+
+    <h4>Contoh Program Percabangan IF-ELSE</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int angka;
+    cout << "Masukkan sebuah angka: ";
+    cin >> angka;
+
+    if (angka % 2 == 0) {
+        cout << "Angka genap" << endl;
+    } else {
+        cout << "Angka ganjil" << endl;
+    }
+
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li>Implementasikan beberapa percabangan dalam program</li>
+            <li><strong>SOAL:</strong> Buatlah program dalam bahasa C++ yang meminta pengguna memasukkan sebuah bilangan bulat. Program harus menentukan apakah bilangan tersebut positif atau negatif, kemudian menampilkan hasilnya ke layar.</li>
+        </ul>
+    </div>
+
+    <h4>Struktur Dasar Percabangan IF-ELSE IF-ELSE</h4>
+    <div class="code-block">if (kondisi1) {
+    // Kode yang dijalankan jika kondisi1 true
+} else if (kondisi2) {
+    // Kode yang dijalankan jika kondisi2 true
+} else {
+    // Kode yang dijalankan jika semua kondisi false
+}</div>
+
+    <h4>Contoh Program Percabangan IF-ELSE IF-ELSE</h4>
+    <div class="code-block">#include <iostream>
+
+int main() {
+    int num;
+    
+    std::cout << "Enter a number: ";
+    std::cin >> num;
+    
+    if (num > 0) {
+        std::cout << "The number is positive." << std::endl;
+    } else if (num < 0) {
+        std::cout << "The number is negative." << std::endl;
+    } else {
+        std::cout << "The number is zero." << std::endl;
+    }
+    
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li>Implementasikan beberapa percabangan dalam program</li>
+            <li><strong>SOAL:</strong> Buat program untuk menentukan kategori umur:
+            <br>< 13 → Anak-anak
+            <br>13-17 → Remaja
+            <br>18-59 → Dewasa
+            <br>≥ 60 → Lansia</li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek Grade</h4>
+        <ul>
+            <li>Buat program penilaian sederhana dengan menggunakan percabangan if-else</li>
+            <li><strong>SOAL:</strong> Buatlah program yang menentukan grade berdasarkan nilai (A: 90-100, B: 80-89, C: 70-79, D: 60-69, E: <60)</li>
+        </ul>
+    </div>
+
+    <h3>4.2 Switch Case</h3>
+    
+    <p>Switch case digunakan untuk percabangan multi-kondisi yang lebih efisien daripada if-else bertingkat.</p>
+
+    <h4>Struktur Dasar Switch Case</h4>
+    <div class="code-block">switch (ekspresi) {
+    case nilai1:
+        // kode yang dijalankan jika ekspresi == nilai1
+        break;
+    case nilai2:
+        // kode yang dijalankan jika ekspresi == nilai2
+        break;
+    ...
+    default:
+        // kode yang dijalankan jika tidak ada case yang cocok
+}</div>
+
+    <h4>Contoh Switch Case Sederhana</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int pilihan;
+    
+    cout << "Pilih menu (1-3): ";
+    cin >> pilihan;
+    
+    switch (pilihan) {
+        case 1:
+            cout << "Anda memilih menu 1" << endl;
+            break;
+        case 2:
+            cout << "Anda memilih menu 2" << endl;
+            break;
+        case 3:
+            cout << "Anda memilih menu 3" << endl;
+            break;
+        default:
+            cout << "Pilihan tidak valid" << endl;
+    }
+    
+    return 0;
+}</div>
+
+    <h4>Contoh Switch Case dengan percabangan IF-ELSE</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int menu;
+    int nilai;
+
+    cout << "Pilih mata pelajaran (1=Matematika, 2=Bahasa): ";
+    cin >> menu;
+
+    switch (menu) {
+        case 1:
+            cout << "Masukkan nilai Matematika: ";
+            cin >> nilai;
+
+            if (nilai >= 75) {
+                cout << "Lulus Matematika" << endl;
+            } else {
+                cout << "Tidak lulus Matematika" << endl;
+            }
+            break;
+
+        case 2:
+            cout << "Masukkan nilai Bahasa: ";
+            cin >> nilai;
+
+            if (nilai >= 70) {
+                cout << "Lulus Bahasa" << endl;
+            } else {
+                cout << "Tidak lulus Bahasa" << endl;
+            }
+            break;
+
+        default:
+            cout << "Pilihan tidak valid" << endl;
+    }
+
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li>Implementasikan switch case dalam program</li>
+            <li><strong>SOAL:</strong> Buatlah program dalam bahasa C++ yang menampilkan pilihan buah:
+            <br>1. Apel
+            <br>2. Jeruk
+            <br>Jika pengguna memilih Apel, minta input harga. Jika harga lebih dari 20.000, tampilkan "Apel mahal", selain itu tampilkan "Apel terjangkau".
+            <br>Jika pengguna memilih Jeruk, minta input harga. Jika harga lebih dari 15.000, tampilkan "Jeruk mahal", selain itu tampilkan "Jeruk terjangkau".
+            <br>Jika pengguna memilih selain 1 atau 2, tampilkan "Pilihan tidak valid".</li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek Lanjutan</h4>
+        <ul>
+            <li><strong>SOAL:</strong> Seorang penumpang ingin membeli tiket kereta api. 
+            <br>Terdapat tiga pilihan kelas tiket yang tersedia:
+            <br>1. Ekonomi dengan harga Rp100.000 per tiket.
+            <br>2. Bisnis dengan harga Rp200.000 per tiket.
+            <br>3. Eksekutif dengan harga Rp300.000 per tiket.
+            <br><br>Buatlah program dalam bahasa C++ yang:
+            <br>- Menampilkan daftar pilihan kelas tiket.
+            <br>- Meminta pengguna memilih kelas tiket (1/2/3).
+            <br>- Meminta jumlah tiket yang ingin dibeli.
+            <br>- Menghitung total harga sesuai pilihan kelas dan jumlah tiket.
+            <br><br>Dengan ketentuan:
+            <br>- Jika total harga lebih besar dari Rp500.000 untuk kelas Ekonomi → tampilkan "Tiket Ekonomi mahal", selain itu tampilkan "Tiket Ekonomi terjangkau".
+            <br>- Jika total harga lebih besar dari Rp1.000.000 untuk kelas Bisnis → tampilkan "Tiket Bisnis mahal", selain itu tampilkan "Tiket Bisnis terjangkau".
+            <br>- Jika total harga lebih besar dari Rp1.500.000 untuk kelas Eksekutif → tampilkan "Tiket Eksekutif mahal", selain itu tampilkan "Tiket Eksekutif terjangkau".
+            <br>- Jika pengguna memasukkan pilihan selain 1-3, tampilkan "Pilihan tidak valid".</li>
+        </ul>
+    </div>
+
+    <h4>Nested If (If Bersarang)</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int umur;
+    char jenisKelamin;
+    
+    cout << "Masukkan umur: ";
+    cin >> umur;
+    cout << "Masukkan jenis kelamin (L/P): ";
+    cin >> jenisKelamin;
+    
+    if (umur >= 17) {
+        if (jenisKelamin == 'L' || jenisKelamin == 'l') {
+            cout << "Laki-laki dewasa" << endl;
+        } else if (jenisKelamin == 'P' || jenisKelamin == 'p') {
+            cout << "Perempuan dewasa" << endl;
+        } else {
+            cout << "Jenis kelamin tidak valid" << endl;
+        }
+    } else {
+        cout << "Masih anak-anak" << endl;
+    }
+    
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Tantangan Percabangan</h4>
+        <ul>
+            <li><strong>SOAL KOMPLEKS:</strong> Buatlah program untuk menentukan diskon belanja dengan ketentuan:
+            <br>- Jika member VIP dan belanja ≥ 500.000: diskon 15%
+            <br>- Jika member VIP dan belanja < 500.000: diskon 10% 
+            <br>- Jika member reguler dan belanja ≥ 300.000: diskon 7%
+            <br>- Jika member reguler dan belanja < 300.000: diskon 3%
+            <br>- Jika bukan member: tidak ada diskon
+            <br>Program harus menampilkan total yang harus dibayar setelah diskon.</li>
+        </ul>
+    </div>
+</section>

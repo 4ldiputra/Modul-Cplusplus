@@ -1,0 +1,304 @@
+<section class="section">
+    <h2>5. Perulangan</h2>
+
+    <h3>5.1 For Loop</h3>
+    
+    <div class="highlight">
+        <p>For loop digunakan untuk iterasi dengan jumlah perulangan yang sudah diketahui.</p>
+    </div>
+
+    <h4>Struktur For Loop</h4>
+    <div class="code-block">for (inisialisasi; kondisi; increment/decrement) {
+    // Kode yang akan diulang
+}</div>
+
+    <h4>Contoh For Loop Ascending (1, 2, 3, 4, 5)</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    // Mencetak angka 1-5
+    for (int i = 1; i <= 5; ++i) {
+        cout << i << " ";
+    }
+    cout << endl;
+
+    return 0;
+}</div>
+
+    <h4>Contoh For Loop Descending (5, 4, 3, 2, 1)</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    // Mencetak angka 5-1
+    for (int i = 5; i >= 1; --i) {
+        cout << i << " ";
+    }
+    cout << endl;
+
+    return 0;
+}</div>
+
+    <h4>Latihan For Loop dari 1 sampai 100 Ascending</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    // Ascending (1 sampai 100)
+    cout << "Ascending (1 ke 100):" << endl;
+    for (int i = 1; i <= 100; i++) {
+        cout << i << " ";
+    }
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li>Buat program yang menggunakan berbagai jenis perulangan</li>
+            <li><strong>SOAL:</strong> Buatlah program Descending (100 ke 1)</li>
+        </ul>
+    </div>
+
+    <h3>5.2 While dan Do-While Loop</h3>
+
+    <h4>While Loop</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int j = 1;
+    while (j <= 5) {
+        cout << j << " ";
+        ++j;
+    }
+    cout << endl;
+
+    return 0;
+}</div>
+
+    <h4>Do-While Loop</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int k = 1;
+    do {
+        cout << k << " ";
+        ++k;
+    } while (k <= 5);
+    cout << endl;
+
+    return 0;
+}</div>
+
+    <h4>Contoh penggunaan do-while dengan switch-case</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int pilihan;
+
+    do {
+        // Menampilkan menu
+        cout << "=== Menu Sederhana ===" << endl;
+        cout << "1. Cetak Hello" << endl;
+        cout << "2. Cetak Dunia" << endl;
+        cout << "3. Keluar" << endl;
+        cout << "Masukkan pilihan: ";
+        cin >> pilihan;
+
+        // Switch-case untuk mengeksekusi pilihan
+        switch (pilihan) {
+            case 1:
+                cout << "Hello!" << endl;
+                break;
+            case 2:
+                cout << "Dunia!" << endl;
+                break;
+            case 3:
+                cout << "Keluar dari program." << endl;
+                break;
+            default:
+                cout << "Pilihan tidak valid!" << endl;
+        }
+
+        cout << endl; // Tambahkan baris kosong untuk rapi
+
+    } while (pilihan != 3); // Ulangi selama pilihan bukan 3
+
+    return 0;
+}</div>
+
+    <h4>Nested Loop (Perulangan Bersarang)</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    // Pola bintang segitiga
+    for (int i = 1; i <= 5; i++) {
+        for (int j = 1; j <= i; j++) {
+            cout << "* ";
+        }
+        cout << endl;
+    }
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li>Buat program yang menggunakan berbagai jenis perulangan</li>
+            <li><strong>SOAL:</strong> Buatlah program yang meminta pengguna memasukkan bilangan bulat positif N, lalu tampilkan semua bilangan ganjil dari 1 hingga N</li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li><strong>SOAL 2:</strong> Seorang anak menabung dengan jumlah yang bertambah Rp500 tiap harinya. 
+                Hari pertama Rp1.000, hari kedua Rp1.500, hari ketiga Rp2.000, dan seterusnya. 
+                Buat program yang menghitung total tabungan setelah N hari. 
+                <br><em>Contoh:</em><br>
+                Hari ke-1 = 1000<br>
+                Hari ke-2 = 1500<br>
+                Hari ke-3 = 2000<br>
+                Total setelah 3 hari = 4500
+            </li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li><strong>SOAL:</strong> Seorang pelanggan berbelanja N kali. 
+                Setiap kali belanja, ia mengeluarkan Rp20.000. 
+                Jika total belanja mencapai Rp100.000 atau lebih, ia mendapat diskon Rp10.000. 
+                Hitung total pembayaran setelah N kali belanja.
+            </li>
+        </ul>
+    </div>
+
+    <h3>5.3 Break dan Continue</h3>
+    
+    <h4>Statement Break</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 10; i++) {
+        if (i == 6) {
+            break; // Keluar dari loop ketika i = 6
+        }
+        cout << i << " ";
+    }
+    cout << "\nLoop berhenti di angka 6" << endl;
+    
+    return 0;
+}</div>
+
+    <h4>Statement Continue</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    for (int i = 1; i <= 10; i++) {
+        if (i % 2 == 0) {
+            continue; // Skip bilangan genap
+        }
+        cout << i << " ";
+    }
+    cout << "\nHanya menampilkan bilangan ganjil" << endl;
+    
+    return 0;
+}</div>
+
+    <h3>5.4 Pola Perulangan</h3>
+
+    <h4>Pola Segitiga Terbalik</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 5;
+    
+    for (int i = n; i >= 1; i--) {
+        for (int j = 1; j <= i; j++) {
+            cout << "* ";
+        }
+        cout << endl;
+    }
+    
+    return 0;
+}</div>
+
+    <h4>Pola Piramida</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 5;
+    
+    for (int i = 1; i <= n; i++) {
+        // Print spaces
+        for (int j = 1; j <= n - i; j++) {
+            cout << " ";
+        }
+        
+        // Print stars
+        for (int k = 1; k <= (2 * i - 1); k++) {
+            cout << "*";
+        }
+        
+        cout << endl;
+    }
+    
+    return 0;
+}</div>
+
+    <h4>Tabel Perkalian</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    cout << "Tabel Perkalian 1-10:" << endl;
+    cout << "    ";
+    
+    // Header kolom
+    for (int i = 1; i <= 10; i++) {
+        cout << i << "   ";
+    }
+    cout << endl;
+    
+    // Garis pemisah
+    for (int i = 0; i < 44; i++) {
+        cout << "-";
+    }
+    cout << endl;
+    
+    // Isi tabel
+    for (int i = 1; i <= 10; i++) {
+        cout << i << " | ";
+        for (int j = 1; j <= 10; j++) {
+            cout << (i * j);
+            if (i * j < 10) cout << "   ";
+            else if (i * j < 100) cout << "  ";
+            else cout << " ";
+        }
+        cout << endl;
+    }
+    
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Tantangan Perulangan</h4>
+        <ul>
+            <li><strong>SOAL 1:</strong> Buatlah program untuk mencari bilangan prima dari 1 hingga N</li>
+            <li><strong>SOAL 2:</strong> Buat program yang menghasilkan deret Fibonacci hingga N suku</li>
+            <li><strong>SOAL 3:</strong> Implementasikan program untuk menghitung faktorial dari suatu bilangan</li>
+            <li><strong>SOAL 4:</strong> Buatlah program yang membuat pola diamond (berlian) dengan bintang</li>
+        </ul>
+    </div>
+</section>

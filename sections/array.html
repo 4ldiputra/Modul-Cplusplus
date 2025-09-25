@@ -1,0 +1,305 @@
+<section class="section">
+    <h2>6. Array & String</h2>
+
+    <h3>6.1 Array</h3>
+    
+    <div class="highlight">
+        <p><strong>Array</strong> adalah struktur data yang digunakan untuk menyimpan kumpulan elemen dengan tipe data yang sama dalam lokasi memori yang berdekatan.</p>
+    </div>
+
+    <h4>Deklarasi dan Inisialisasi Array</h4>
+    <div class="code-block">// Deklarasi array
+int numbers[5];
+
+// Inisialisasi saat deklarasi
+int numbers[5] = {1, 2, 3, 4, 5};
+
+// Inisialisasi sebagian
+int numbers[5] = {1, 2}; // sisanya akan diisi 0</div>
+
+    <h4>Mengakses Elemen Array</h4>
+    <div class="code-block">int numbers[5] = {10, 20, 30, 40, 50};
+
+// Mengakses elemen (indeks dimulai dari 0)
+std::cout << numbers[0] << std::endl; // Output: 10
+std::cout << numbers[4] << std::endl; // Output: 50
+
+// Mengubah nilai elemen
+numbers[2] = 35;</div>
+
+    <h4>Pemanggilan Array dengan Perulangan</h4>
+    <div class="code-block">int numbers[5] = {10, 20, 30, 40, 50};
+
+for (int i = 0; i < 5; i++) {
+    std::cout << numbers[i] << " ";
+}
+// Output: 10 20 30 40 50</div>
+
+    <h4>Input dari User ke Array</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int data[5];
+    for (int i = 0; i < 5; i++) {
+        cout << "Masukkan elemen ke-" << i << ": ";
+        cin >> data[i];
+    }
+
+    cout << "Isi array: ";
+    for (int i = 0; i < 5; i++) {
+        cout << data[i] << " ";
+    }
+
+    return 0;
+}</div>
+
+    <h4>Menghitung Jumlah Elemen dengan sizeof</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int numbers[5] = {10, 20, 30, 40, 50};
+    int panjang = sizeof(numbers) / sizeof(numbers[0]);
+
+    cout << "Jumlah elemen array = " << panjang << endl;
+
+    return 0;
+}</div>
+
+    <h4>Mencari Nilai Terbesar dalam Array</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int numbers[5] = {7, 2, 9, 4, 6};
+    int maks = numbers[0];
+
+    for (int i = 1; i < 5; i++) {
+        if (numbers[i] > maks) {
+            maks = numbers[i];
+        }
+    }
+
+    cout << "Nilai terbesar = " << maks << endl;
+
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li><strong>SOAL 1:</strong> Seorang guru ingin menyimpan nilai ujian 5 siswa di dalam array, lalu mencari:
+                <ul>
+                    <li>Nilai tertinggi.</li>
+                    <li>Nilai terendah.</li>
+                    <li>Rata-rata nilai siswa.</li>
+                </ul>
+                Buat program dengan input nilai dari user dan tampilkan hasilnya.
+            </li>
+        </ul>
+    </div>
+
+    <h4>Contoh Program Lengkap</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int nilai[5];
+    int maks, min, total = 0;
+    float rata;
+
+    // Input nilai siswa
+    for (int i = 0; i < 5; i++) {
+        cout << "Masukkan nilai siswa ke-" << (i + 1) << ": ";
+        cin >> nilai[i];
+    }
+
+    // Asumsikan nilai awal sebagai acuan
+    maks = nilai[0];
+    min = nilai[0];
+
+    // Proses mencari maks, min, dan total
+    for (int i = 0; i < 5; i++) {
+        if (nilai[i] > maks) {
+            maks = nilai[i];
+        }
+        if (nilai[i] < min) {
+            min = nilai[i];
+        }
+        total += nilai[i];
+    }
+
+    // Hitung rata-rata
+    rata = (float) total / 5;
+
+    // Tampilkan hasil
+    cout << "\nNilai tertinggi = " << maks << endl;
+    cout << "Nilai terendah  = " << min << endl;
+    cout << "Rata-rata nilai = " << rata << endl;
+
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li><strong>SOAL 2:</strong> Skor Permainan
+                <ul>
+                    <li>Ada 10 skor permainan yang disimpan dalam array: {85, 70, 90, 95, 60, 88, 76, 92, 100, 67}.</li>
+                    <li>Menampilkan semua skor.</li>
+                    <li>Mencari skor terbesar dan terkecil.</li>
+                    <li>Menghitung rata-rata skor.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li><strong>SOAL 3:</strong> Suhu Harian
+                <ul>
+                    <li>Catat suhu harian selama 7 hari ke dalam array.</li>
+                    <li>Program harus bisa menampilkan suhu tertinggi dalam seminggu.</li>
+                    <li>Menampilkan suhu terendah dalam seminggu.</li>
+                    <li>Menampilkan rata-rata suhu dalam seminggu.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek</h4>
+        <ul>
+            <li><strong>SOAL 4:</strong> Bilangan Genap dan Ganjil
+                <ul>
+                    <li>Diberikan array berisi 10 bilangan.</li>
+                    <li>Memisahkan bilangan genap dan ganjil.</li>
+                    <li>Menampilkan jumlah bilangan genap dan jumlah bilangan ganjil.</li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+
+    <h3>6.2 String</h3>
+
+    <p>String adalah kumpulan karakter yang digunakan untuk menyimpan teks.</p>
+
+    <h4>Deklarasi dan Inisialisasi String</h4>
+    <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    // Menggunakan std::string
+    string nama = "John Doe";
+    string alamat;
+    
+    // Input string
+    cout << "Masukkan alamat: ";
+    getline(cin, alamat);
+    
+    cout << "Nama: " << nama << endl;
+    cout << "Alamat: " << alamat << endl;
+    
+    return 0;
+}</div>
+
+    <h4>Program C++ Menghitung Panjang String</h4>
+    <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string kalimat;
+
+    cout << "Program C++ Menghitung Panjang String" << endl;
+    cout << "-------------------------------------" << endl;
+    cout << endl;
+
+    // Input string
+    cout << "Masukkan String: ";
+    getline(cin, kalimat);
+
+    // Output panjang string
+    cout << "Panjang string adalah: " << kalimat.length() << endl;
+
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Latihan Praktek String</h4>
+        <ul>
+            <li><strong>Topik:</strong> String</li>
+            <li><strong>Tujuan:</strong> Menghitung panjang string</li>
+            <li><strong>Soal:</strong> Budi ingin mengetahui berapa banyak karakter dalam pesan yang ia tulis untuk sahabatnya. Buatlah program C++ yang meminta Budi untuk memasukkan pesannya, kemudian menampilkan panjang pesan tersebut (jumlah karakter termasuk spasi).</li>
+        </ul>
+    </div>
+
+    <h4>Operasi String Lanjutan</h4>
+    <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string str1 = "Hello";
+    string str2 = "World";
+    string str3;
+    
+    // Penggabungan string
+    str3 = str1 + " " + str2;
+    cout << "Penggabungan: " << str3 << endl;
+    
+    // Panjang string
+    cout << "Panjang str3: " << str3.length() << endl;
+    
+    // Mengakses karakter
+    cout << "Karakter pertama: " << str3[0] << endl;
+    
+    // Substring
+    cout << "Substring (0,5): " << str3.substr(0, 5) << endl;
+    
+    // Mencari posisi
+    size_t pos = str3.find("World");
+    if (pos != string::npos) {
+        cout << "\"World\" ditemukan di posisi: " << pos << endl;
+    }
+    
+    return 0;
+}</div>
+
+    <h3>6.3 Array Multidimensi</h3>
+
+    <h4>Array 2 Dimensi (Matriks)</h4>
+    <div class="code-block">#include <iostream>
+using namespace std;
+
+int main() {
+    int matriks[3][3] = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
+    
+    cout << "Matriks 3x3:" << endl;
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << matriks[i][j] << " ";
+        }
+        cout << endl;
+    }
+    
+    return 0;
+}</div>
+
+    <div class="exercise-box">
+        <h4>Tantangan Array & String</h4>
+        <ul>
+            <li><strong>SOAL 1:</strong> Buatlah program untuk menjumlahkan dua matriks 3x3</li>
+            <li><strong>SOAL 2:</strong> Implementasikan program untuk membalik string tanpa menggunakan fungsi built-in</li>
+            <li><strong>SOAL 3:</strong> Buat program yang memeriksa apakah sebuah string adalah palindrom</li>
+            <li><strong>SOAL 4:</strong> Buatlah program untuk mengurutkan array bilangan menggunakan bubble sort</li>
+        </ul>
+    </div>
+</section>
