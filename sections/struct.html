@@ -1,0 +1,419 @@
+<section class="section">
+        <h2>7. Struct</h2>
+
+        <h3>7.1 Definisi dan Penggunaan Struct</h3>
+        
+        <div class="highlight">
+            <p><strong>Struct</strong> adalah tipe data terdefinisi pengguna yang digunakan untuk menggabungkan beberapa tipe data dasar menjadi satu unit. Struct memungkinkan kita untuk mengelompokkan data yang saling berhubungan dalam satu struktur.</p>
+        </div>
+
+        <h4>Membuat Struktur Data Sederhana</h4>
+        <p>Struktur dapat digunakan untuk mewakili berbagai hal, seperti:</p>
+        <ol>
+            <li>Data dari suatu objek, seperti data buku (judul, pengarang, penerbit, tahun terbit)</li>
+            <li>Data dari suatu transaksi, seperti data pembelian (tanggal, jumlah barang, total harga)</li>
+            <li>Data dari suatu permainan, seperti data pemain (nama, usia, tingkat kesulitan)</li>
+        </ol>
+
+        <div class="code-block">struct Buku {
+    string judul;
+    string pengarang;
+    string penerbit;
+    int tahun_terbit;
+};</div>
+
+        <h4>Mengisi Nilai dan Mengakses Anggota Struktur</h4>
+        <div class="code-block">// Membuat variabel dari struct
+Buku buku;
+
+// Mengisi nilai anggota struktur
+buku.judul = "Buku Pemrograman C++";
+buku.pengarang = "Muhammad Bard";
+buku.penerbit = "Penerbit Erlangga";
+buku.tahun_terbit = 2023;
+
+// Mengakses nilai dengan operator titik (.)
+cout << buku.judul << endl;</div>
+
+        <h4>Cara-cara Inisialisasi Struct</h4>
+        <div class="code-block">// 1. Inisialisasi setelah deklarasi
+Person person1;
+person1.name = "John";
+person1.age = 30;
+
+// 2. Uniform Initialization (C++11)
+Person person2 = {"Jane", 25};
+
+// 3. Brace Initialization
+Person person3{"Bob", 35};</div>
+
+        <h4>Contoh Program Dasar Struct</h4>
+        <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+struct Person {
+    string name;
+    int age;
+};
+
+int main() {
+    // Menggunakan Struct
+    Person person1;
+    person1.name = "John";
+    person1.age = 30;
+    
+    cout << "Name: " << person1.name << endl;
+    cout << "Age: " << person1.age << endl;
+    
+    return 0;
+}</div>
+
+        <h3>7.2 Array dari Struct</h3>
+        
+        <p>Kita dapat membuat array yang berisi struct untuk menyimpan banyak data sejenis.</p>
+
+        <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+struct Student {
+    string name;
+    int id;
+    double gpa;
+};
+
+int main() {
+    // Array dari struct
+    Student students[3] = {
+        {"Alice", 101, 3.8},
+        {"Bob", 102, 3.5},
+        {"Charlie", 103, 3.9}
+    };
+    
+    // Mengakses elemen array struct
+    cout << "Daftar Mahasiswa:" << endl;
+    for(int i = 0; i < 3; i++) {
+        cout << "Mahasiswa " << (i+1) << ": ";
+        cout << "Name: " << students[i].name;
+        cout << ", ID: " << students[i].id;
+        cout << ", GPA: " << students[i].gpa << endl;
+    }
+    
+    return 0;
+}</div>
+
+        <h4>Input Data ke Array Struct dari User</h4>
+        <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+struct Mahasiswa {
+    string nama;
+    string nim;
+    double ipk;
+};
+
+int main() {
+    Mahasiswa mhs[3];
+    
+    // Input data mahasiswa
+    for(int i = 0; i < 3; i++) {
+        cout << "Data Mahasiswa ke-" << (i+1) << ":" << endl;
+        cout << "Nama: ";
+        getline(cin, mhs[i].nama);
+        cout << "NIM: ";
+        getline(cin, mhs[i].nim);
+        cout << "IPK: ";
+        cin >> mhs[i].ipk;
+        cin.ignore(); // membersihkan buffer
+        cout << endl;
+    }
+    
+    // Menampilkan data mahasiswa
+    cout << "=== DAFTAR MAHASISWA ===" << endl;
+    for(int i = 0; i < 3; i++) {
+        cout << "Mahasiswa " << (i+1) << ":" << endl;
+        cout << "Nama: " << mhs[i].nama << endl;
+        cout << "NIM: " << mhs[i].nim << endl;
+        cout << "IPK: " << mhs[i].ipk << endl;
+        cout << "-------------------" << endl;
+    }
+    
+    return 0;
+}</div>
+
+        <h3>7.3 Struct Bersarang (Nested Struct)</h3>
+        
+        <p>Struct dapat mengandung struct lain di dalamnya untuk representasi data yang lebih kompleks.</p>
+
+        <div class="code-block">struct Alamat {
+    string jalan;
+    string kota;
+    string kodePos;
+};
+
+struct Karyawan {
+    string nama;
+    int id;
+    Alamat alamat;  // Struct di dalam struct
+};</div>
+
+        <h4>Penggunaan Nested Struct</h4>
+        <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+struct Alamat {
+    string jalan;
+    string kota;
+    string kodePos;
+};
+
+struct Karyawan {
+    string nama;
+    int id;
+    double gaji;
+    Alamat alamat;
+};
+
+int main() {
+    Karyawan kary;
+    
+    // Input data karyawan
+    cout << "Input Data Karyawan:" << endl;
+    cout << "Nama: ";
+    getline(cin, kary.nama);
+    cout << "ID: ";
+    cin >> kary.id;
+    cout << "Gaji: ";
+    cin >> kary.gaji;
+    cin.ignore();
+    
+    cout << "Alamat:" << endl;
+    cout << "Jalan: ";
+    getline(cin, kary.alamat.jalan);
+    cout << "Kota: ";
+    getline(cin, kary.alamat.kota);
+    cout << "Kode Pos: ";
+    getline(cin, kary.alamat.kodePos);
+    
+    // Output data karyawan
+    cout << "\n=== DATA KARYAWAN ===" << endl;
+    cout << "Nama: " << kary.nama << endl;
+    cout << "ID: " << kary.id << endl;
+    cout << "Gaji: Rp " << kary.gaji << endl;
+    cout << "Alamat: " << kary.alamat.jalan << ", " 
+         << kary.alamat.kota << " " << kary.alamat.kodePos << endl;
+    
+    return 0;
+}</div>
+
+ <div class="exercise-box">
+            <h4>Latihan Praktek</h4>
+            <ul>
+                <li><strong>SOAL 1:</strong>  Data Mahasiswa & Kontak
+                    <ul>
+                        <li>Buat struct Kontak dengan field: email, noHP.</li>
+                        <li>Buat struct Mahasiswa dengan field: nama, NIM, jurusan, dan kontak (menggunakan struct Kontak).</li>
+                        <li>Input data 1 mahasiswa dari user.</li>
+                        <li>Tampilkan kembali data mahasiswa tersebut.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+
+        <h4>Mencari Data dalam Array Struct</h4>
+        <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+struct Produk {
+    string nama;
+    string kode;
+    double harga;
+    int stok;
+};
+
+int main() {
+    Produk produk[5] = {
+        {"Laptop", "LP001", 15000000, 10},
+        {"Mouse", "MS001", 150000, 25},
+        {"Keyboard", "KB001", 500000, 15},
+        {"Monitor", "MN001", 2500000, 8},
+        {"Speaker", "SP001", 750000, 12}
+    };
+    
+    string cariKode;
+    bool ditemukan = false;
+    
+    cout << "Masukkan kode produk yang dicari: ";
+    cin >> cariKode;
+    
+    // Mencari produk berdasarkan kode
+    for(int i = 0; i < 5; i++) {
+        if(produk[i].kode == cariKode) {
+            cout << "\nProduk ditemukan!" << endl;
+            cout << "Nama: " << produk[i].nama << endl;
+            cout << "Kode: " << produk[i].kode << endl;
+            cout << "Harga: Rp " << produk[i].harga << endl;
+            cout << "Stok: " << produk[i].stok << endl;
+            ditemukan = true;
+            break;
+        }
+    }
+    
+    if(!ditemukan) {
+        cout << "Produk dengan kode " << cariKode << " tidak ditemukan!" << endl;
+    }
+    
+    return 0;
+}</div>
+
+       <div class="exercise-box">
+            <h4>Latihan Praktek</h4>
+            <ul>
+                <li><strong>SOAL 1:</strong> Data Buku Perpustakaan
+                    <ul>
+                        <li>Buat struct Buku dengan field: judul, pengarang, ISBN, tahun terbit.</li>
+                        <li>Buat array untuk menyimpan 10 buku.</li>
+                        <li>Input data buku dari user.</li>
+                        <li>Tampilkan semua buku yang diterbitkan setelah tahun 2010.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <h4>Contoh Program Lengkap - Data Buku Perpustakaan</h4>
+        <div class="code-block">
+           #include <iostream>
+#include <string>
+using namespace std;
+
+// Membuat struct Buku
+struct Buku {
+    string judul;
+    string pengarang;
+    string ISBN;
+    int tahunTerbit;
+};
+
+int main() {
+    const int JUMLAH_BUKU = 10;
+    Buku daftarBuku[JUMLAH_BUKU];
+
+    // Input data buku dari user
+    cout << "=== Input Data Buku Perpustakaan ===\n";
+    for (int i = 0; i < JUMLAH_BUKU; i++) {
+        cout << "\nBuku ke-" << i + 1 << ":\n";
+        cin.ignore(); // membersihkan buffer agar getline tidak terlewat
+        cout << "Judul       : ";
+        getline(cin, daftarBuku[i].judul);
+        cout << "Pengarang   : ";
+        getline(cin, daftarBuku[i].pengarang);
+        cout << "ISBN        : ";
+        getline(cin, daftarBuku[i].ISBN);
+        cout << "Tahun terbit: ";
+        cin >> daftarBuku[i].tahunTerbit;
+    }
+
+    // Menampilkan buku setelah tahun 2010
+    cout << "\n=== Daftar Buku yang Terbit Setelah 2010 ===\n";
+    bool adaBuku = false;
+    for (int i = 0; i < JUMLAH_BUKU; i++) {
+        if (daftarBuku[i].tahunTerbit > 2010) {
+            adaBuku = true;
+            cout << "\nJudul       : " << daftarBuku[i].judul
+                 << "\nPengarang   : " << daftarBuku[i].pengarang
+                 << "\nISBN        : " << daftarBuku[i].ISBN
+                 << "\nTahun Terbit: " << daftarBuku[i].tahunTerbit << endl;
+        }
+    }
+
+    if (!adaBuku) {
+        cout << "Tidak ada buku yang terbit setelah tahun 2010.\n";
+    }
+
+    return 0;
+}
+
+        </div>
+
+        <div class="exercise-box">
+            <h4>Latihan Praktek</h4>
+            <ul>
+                <li><strong>SOAL 2:</strong> Data Film
+                    <ul>
+                        <li>Buat struct Film dengan field: judul, sutradara, genre, tahunRilis.</li>
+                <li>Simpan data untuk 8 film.</li>
+                <li>Tampilkan semua film dengan genre <em>"Action"</em> dan tahun rilis >= 2015.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <h4>Program Menghitung Rata-rata menggunakan Struct</h4>
+        <div class="code-block">#include <iostream>
+#include <string>
+using namespace std;
+
+struct NilaiSiswa {
+    string nama;
+    double nilai[5];  // Array nilai dalam struct
+};
+
+int main() {
+    NilaiSiswa siswa;
+    double total = 0;
+    
+    cout << "Masukkan nama siswa: ";
+    getline(cin, siswa.nama);
+    
+    cout << "Masukkan 5 nilai ujian:" << endl;
+    for(int i = 0; i < 5; i++) {
+        cout << "Nilai ke-" << (i+1) << ": ";
+        cin >> siswa.nilai[i];
+        total += siswa.nilai[i];
+    }
+    
+    double rataRata = total / 5;
+    
+    cout << "\n=== HASIL ===" << endl;
+    cout << "Nama Siswa: " << siswa.nama << endl;
+    cout << "Nilai-nilai: ";
+    for(int i = 0; i < 5; i++) {
+        cout << siswa.nilai[i] << " ";
+    }
+    cout << endl;
+    cout << "Rata-rata: " << rataRata << endl;
+    
+    return 0;
+}</div>
+
+        <div class="note-box">
+            <p><strong>Tips Menggunakan Struct:</strong></p>
+            <ul>
+                <li>Gunakan nama struct dengan huruf kapital di awal (PascalCase)</li>
+                <li>Kelompokkan data yang saling berhubungan dalam satu struct</li>
+                <li>Gunakan operator titik (.) untuk mengakses anggota struct</li>
+                <li>Inisialisasi struct dapat dilakukan saat deklarasi atau setelahnya</li>
+                <li>Struct dapat berisi array dan struct lain (nested)</li>
+            </ul>
+        </div>
+
+        <h4>Perbedaan Struct dan Array</h4>
+        <div class="code-block">// Array - menyimpan data dengan tipe yang sama
+int nilai[5] = {80, 75, 90, 85, 88};
+
+// Struct - menyimpan data dengan tipe yang berbeda
+struct Mahasiswa {
+    string nama;    // tipe string
+    int umur;       // tipe int
+    double ipk;     // tipe double
+};</div>
+
+        <div class="note-box">
+            <p><strong>Kapan Menggunakan Struct:</strong> Gunakan struct ketika Anda perlu mengelompokkan beberapa data dengan tipe berbeda yang saling berhubungan, seperti data pribadi, informasi produk, atau record database.</p>
+        </div>
+    </section>
