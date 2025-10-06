@@ -1,14 +1,15 @@
 <section class="section">
     <h2>9. Fungsi & Prosedur</h2>
 
-    <h3>9.1 Fungsi</h3>
-    
-    <div class="highlight">
-        <p><strong>Fungsi</strong> adalah blok kode yang dapat digunakan kembali dan mengembalikan nilai. <strong>Prosedur</strong> adalah blok kode yang tidak mengembalikan nilai (void).</p>
-    </div>
+    <h3>9.1 Pengertian Fungsi</h3>
+    <p><strong>Fungsi</strong> adalah blok kode yang dapat digunakan kembali untuk melakukan tugas tertentu, seperti menghitung nilai atau menghasilkan output. 
+    Fungsi dapat memiliki parameter dan nilai kembalian.</p>
 
-    <h4>Definisi Fungsi</h4>
-    <div class="code-block">// Fungsi dengan parameter dan nilai kembalian
+    <h4>Definisi dan Pemanggilan Fungsi</h4>
+    <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+// Fungsi dengan parameter dan nilai kembalian
 int add(int a, int b) {
     return a + b;
 }
@@ -18,314 +19,102 @@ int getRandomNumber() {
     return 42;
 }
 
-// Fungsi dengan multiple parameter
-double calculateArea(double length, double width) {
-    return length * width;
+int main() {
+    cout &lt;&lt; "Hasil penjumlahan: " &lt;&lt; add(5, 3) &lt;&lt; endl;
+    cout &lt;&lt; "Nomor acak: " &lt;&lt; getRandomNumber() &lt;&lt; endl;
+    return 0;
 }</div>
 
-    <h3>9.2 Prosedur</h3>
+    <h3>9.2 Parameter dan Nilai Kembalian</h3>
+    <p><strong>Parameter</strong> digunakan untuk mengirimkan data ke dalam fungsi, sedangkan 
+    <strong>nilai kembalian</strong> digunakan untuk mengembalikan hasil dari fungsi tersebut.</p>
 
-    <h4>Definisi Prosedur (Void Function)</h4>
-    <div class="code-block">// Prosedur tanpa nilai kembalian
-void greet(std::string name) {
-    std::cout << "Hello, " << name << "!" << std::endl;
+    <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+int kali(int a, int b) {
+    return a * b;
+}
+
+int main() {
+    int x, y;
+    cout &lt;&lt; "Masukkan dua angka: ";
+    cin &gt;&gt; x &gt;&gt; y;
+
+    int hasil = kali(x, y);
+    cout &lt;&lt; "Hasil perkalian: " &lt;&lt; hasil &lt;&lt; endl;
+    return 0;
+}</div>
+
+    <h3>9.3 Prosedur</h3>
+    <p><strong>Prosedur</strong> (atau <code>void function</code>) adalah blok kode yang <b>tidak mengembalikan nilai</b>.
+    Prosedur digunakan untuk menjalankan instruksi tertentu seperti menampilkan data atau mencetak hasil.</p>
+
+    <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+// Prosedur dengan parameter
+void greet(string name) {
+    cout &lt;&lt; "Hello, " &lt;&lt; name &lt;&lt; "!" &lt;&lt; endl;
 }
 
 // Prosedur tanpa parameter
 void printMenu() {
-    std::cout << "=== MENU ===" << std::endl;
-    std::cout << "1. Option 1" << std::endl;
-    std::cout << "2. Option 2" << std::endl;
-    std::cout << "3. Exit" << std::endl;
+    cout &lt;&lt; "=== MENU ===" &lt;&lt; endl;
+    cout &lt;&lt; "1. Option 1" &lt;&lt; endl;
+    cout &lt;&lt; "2. Option 2" &lt;&lt; endl;
+    cout &lt;&lt; "3. Exit" &lt;&lt; endl;
+}
+
+int main() {
+    greet("Aldi");
+    printMenu();
+    return 0;
 }</div>
 
-    <h4>Contoh Program Lengkap</h4>
-    <div class="code-block">#include <iostream>
-#include <cmath>
+    <h3>9.4 Contoh Program Lengkap</h3>
+    <p>Berikut contoh penerapan fungsi dan prosedur untuk menghitung <b>luas</b> dan <b>keliling lingkaran</b>:</p>
+
+    <div class="code-block">#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
 
 // Fungsi untuk menghitung luas lingkaran
-double calculateCircleArea(double radius) {
+double hitungLuas(double radius) {
     return M_PI * radius * radius;
 }
 
 // Fungsi untuk menghitung keliling lingkaran
-double calculateCirclePerimeter(double radius) {
+double hitungKeliling(double radius) {
     return 2 * M_PI * radius;
 }
 
 // Prosedur untuk menampilkan hasil
-void displayResults(double radius, double area, double perimeter) {
-    std::cout << "=== HASIL PERHITUNGAN ===" << std::endl;
-    std::cout << "Radius: " << radius << std::endl;
-    std::cout << "Area: " << area << std::endl;
-    std::cout << "Perimeter: " << perimeter << std::endl;
+void tampilkanHasil(double radius, double luas, double keliling) {
+    cout &lt;&lt; "=== HASIL PERHITUNGAN ===" &lt;&lt; endl;
+    cout &lt;&lt; "Radius: " &lt;&lt; radius &lt;&lt; endl;
+    cout &lt;&lt; "Luas lingkaran: " &lt;&lt; luas &lt;&lt; endl;
+    cout &lt;&lt; "Keliling lingkaran: " &lt;&lt; keliling &lt;&lt; endl;
 }
 
 int main() {
     double radius;
-    
-    std::cout << "Masukkan radius lingkaran: ";
-    std::cin >> radius;
-    
-    // Memanggil fungsi
-    double area = calculateCircleArea(radius);
-    double perimeter = calculateCirclePerimeter(radius);
-    
-    // Memanggil prosedur
-    displayResults(radius, area, perimeter);
-    
-    return 0;
-}</div>
+    cout &lt;&lt; "Masukkan radius lingkaran: ";
+    cin &gt;&gt; radius;
 
-    <h3>9.3 Parameter dan Argument</h3>
+    double luas = hitungLuas(radius);
+    double keliling = hitungKeliling(radius);
 
-    <h4>Pass by Value</h4>
-    <div class="code-block">#include <iostream>
-using namespace std;
-
-void changeValue(int x) {
-    x = 100;  // Tidak mengubah nilai asli
-    cout << "Inside function: " << x << endl;
-}
-
-int main() {
-    int num = 10;
-    cout << "Before function: " << num << endl;
-    
-    changeValue(num);
-    
-    cout << "After function: " << num << endl;  // Masih 10
-    
-    return 0;
-}</div>
-
-    <h4>Pass by Reference</h4>
-    <div class="code-block">#include <iostream>
-using namespace std;
-
-void changeValueByRef(int &x) {
-    x = 100;  // Mengubah nilai asli
-    cout << "Inside function: " << x << endl;
-}
-
-int main() {
-    int num = 10;
-    cout << "Before function: " << num << endl;
-    
-    changeValueByRef(num);
-    
-    cout << "After function: " << num << endl;  // Sekarang 100
-    
-    return 0;
-}</div>
-
-    <h3>9.4 Fungsi Matematika</h3>
-
-    <div class="code-block">#include <iostream>
-using namespace std;
-
-// Fungsi untuk menghitung faktorial
-int factorial(int n) {
-    if (n <= 1) {
-        return 1;
-    }
-    return n * factorial(n - 1);
-}
-
-// Fungsi untuk menghitung pangkat
-double power(double base, int exp) {
-    double result = 1;
-    for (int i = 0; i < exp; i++) {
-        result *= base;
-    }
-    return result;
-}
-
-// Fungsi untuk menentukan bilangan prima
-bool isPrime(int n) {
-    if (n <= 1) return false;
-    if (n <= 3) return true;
-    if (n % 2 == 0 || n % 3 == 0) return false;
-    
-    for (int i = 5; i * i <= n; i += 6) {
-        if (n % i == 0 || n % (i + 2) == 0) {
-            return false;
-        }
-    }
-    return true;
-}
-
-int main() {
-    int num;
-    
-    cout << "Masukkan bilangan: ";
-    cin >> num;
-    
-    cout << "Faktorial " << num << " = " << factorial(num) << endl;
-    cout << "2^" << num << " = " << power(2, num) << endl;
-    
-    if (isPrime(num)) {
-        cout << num << " adalah bilangan prima" << endl;
-    } else {
-        cout << num << " bukan bilangan prima" << endl;
-    }
-    
-    return 0;
-}</div>
-
-    <h3>9.5 Fungsi dengan Array</h3>
-
-    <div class="code-block">#include <iostream>
-using namespace std;
-
-// Fungsi untuk menampilkan array
-void displayArray(int arr[], int size) {
-    for (int i = 0; i < size; i++) {
-        cout << arr[i] << " ";
-    }
-    cout << endl;
-}
-
-// Fungsi untuk mencari nilai maksimum
-int findMax(int arr[], int size) {
-    int max = arr[0];
-    for (int i = 1; i < size; i++) {
-        if (arr[i] > max) {
-            max = arr[i];
-        }
-    }
-    return max;
-}
-
-// Fungsi untuk menghitung rata-rata
-double calculateAverage(int arr[], int size) {
-    int sum = 0;
-    for (int i = 0; i < size; i++) {
-        sum += arr[i];
-    }
-    return (double)sum / size;
-}
-
-// Prosedur untuk mengurutkan array (Bubble Sort)
-void sortArray(int arr[], int size) {
-    for (int i = 0; i < size - 1; i++) {
-        for (int j = 0; j < size - i - 1; j++) {
-            if (arr[j] > arr[j + 1]) {
-                int temp = arr[j];
-                arr[j] = arr[j + 1];
-                arr[j + 1] = temp;
-            }
-        }
-    }
-}
-
-int main() {
-    int numbers[] = {64, 34, 25, 12, 22, 11, 90};
-    int size = sizeof(numbers) / sizeof(numbers[0]);
-    
-    cout << "Array asli: ";
-    displayArray(numbers, size);
-    
-    cout << "Nilai maksimum: " << findMax(numbers, size) << endl;
-    cout << "Rata-rata: " << calculateAverage(numbers, size) << endl;
-    
-    sortArray(numbers, size);
-    cout << "Array setelah diurutkan: ";
-    displayArray(numbers, size);
-    
-    return 0;
-}</div>
-
-    <h3>9.6 Function Overloading</h3>
-
-    <div class="code-block">#include <iostream>
-using namespace std;
-
-// Function overloading - sama nama, parameter berbeda
-int add(int a, int b) {
-    return a + b;
-}
-
-double add(double a, double b) {
-    return a + b;
-}
-
-int add(int a, int b, int c) {
-    return a + b + c;
-}
-
-// Overloading untuk volume
-double volume(double side) {
-    // Volume kubus
-    return side * side * side;
-}
-
-double volume(double length, double width, double height) {
-    // Volume balok
-    return length * width * height;
-}
-
-double volume(double radius, double height) {
-    // Volume silinder
-    return 3.14159 * radius * radius * height;
-}
-
-int main() {
-    cout << "Add two integers: " << add(5, 3) << endl;
-    cout << "Add two doubles: " << add(5.5, 3.2) << endl;
-    cout << "Add three integers: " << add(1, 2, 3) << endl;
-    
-    cout << "Volume kubus (sisi 3): " << volume(3.0) << endl;
-    cout << "Volume balok (2x3x4): " << volume(2.0, 3.0, 4.0) << endl;
-    cout << "Volume silinder (r=2, h=5): " << volume(2.0, 5.0) << endl;
-    
+    tampilkanHasil(radius, luas, keliling);
     return 0;
 }</div>
 
     <div class="exercise-box">
         <h4>Latihan Praktek</h4>
         <ul>
-            <li>Implementasikan fungsi dan prosedur dalam program</li>
-            <li>Buat program untuk menghitung luas dan keliling berbagai bangun datar menggunakan fungsi</li>
-            <li><strong>SOAL:</strong> Buatlah program kalkulator dengan fungsi untuk setiap operasi matematika dasar</li>
-        </ul>
-    </div>
-
-    <div class="exercise-box">
-        <h4>Latihan Praktek Lanjutan</h4>
-        <ul>
-            <li><strong>SOAL 1:</strong> Buatlah fungsi untuk:
-                <ul>
-                    <li>Mengecek apakah sebuah kata adalah palindrom</li>
-                    <li>Menghitung jumlah vokal dalam sebuah string</li>
-                    <li>Membalik urutan kata dalam sebuah kalimat</li>
-                </ul>
-            </li>
-            <li><strong>SOAL 2:</strong> Implementasikan sistem perpustakaan dengan fungsi-fungsi untuk:
-                <ul>
-                    <li>Menambah buku baru</li>
-                    <li>Mencari buku berdasarkan judul</li>
-                    <li>Menampilkan semua buku</li>
-                    <li>Menghitung total buku</li>
-                </ul>
-            </li>
-        </ul>
-    </div>
-
-    <div class="exercise-box">
-        <h4>Tantangan Functions</h4>
-        <ul>
-            <li><strong>SOAL KOMPLEKS:</strong> Buatlah sistem management toko dengan fungsi-fungsi:
-                <ul>
-                    <li>addProduct() - menambah produk</li>
-                    <li>updateStock() - update stok</li>
-                    <li>searchProduct() - cari produk</li>
-                    <li>calculateTotal() - hitung total penjualan</li>
-                    <li>generateReport() - buat laporan</li>
-                    <li>applyDiscount() - terapkan diskon</li>
-                </ul>
-                Gunakan struct untuk menyimpan data produk dan implementasikan semua fungsi dengan parameter yang sesuai.
-            </li>
+            <li>Buat fungsi untuk menghitung luas dan keliling persegi panjang</li>
+            <li>Buat prosedur untuk menampilkan hasil perhitungan tersebut</li>
+            <li>Gunakan input dari pengguna untuk nilai panjang dan lebar</li>
         </ul>
     </div>
 </section>

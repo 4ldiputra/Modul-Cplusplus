@@ -1,331 +1,95 @@
 <section class="section">
-    <h2>8. Enumerasi (Enum)</h2>
+    <h2>8.1 Pengertian Enum</h2>
 
-    <h3>8.1 Pengertian Enum</h3>
-    
-    <div class="highlight">
-        <p><strong>Enumerasi</strong> adalah tipe data terdefinisi pengguna yang digunakan untuk mewakili daftar nilai yang terbatas dan bernama.</p>
-    </div>
-
-    <h4>Definisi Enum</h4>
-    <div class="code-block">// Enum untuk hari dalam seminggu
-enum Days { 
-    Sunday, Monday, Tuesday, Wednesday, 
-    Thursday, Friday, Saturday 
-};
-
-// Enum dengan nilai eksplisit
-enum Status { 
-    PENDING = 1, 
-    PROCESSING = 2, 
-    COMPLETED = 3 
-};</div>
-
-    <h4>Menggunakan Enum</h4>
-    <div class="code-block">Days today = Wednesday;
-Status orderStatus = PENDING;
-
-// Menggunakan dalam switch case
-switch (today) {
-    case Monday:
-        std::cout << "Start of work week" << std::endl;
-        break;
-    case Friday:
-        std::cout << "TGIF!" << std::endl;
-        break;
-    case Saturday:
-    case Sunday:
-        std::cout << "Weekend!" << std::endl;
-        break;
-    default:
-        std::cout << "Regular day" << std::endl;
-}</div>
-
-    <h4>Contoh Program Klasifikasi Hari</h4>
-    <div class="code-block">#include <iostream>
-
-enum Days { Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday };
-
-int main() {
-    int dayNumber;
-    
-    std::cout << "Enter a number for the day (0-6): ";
-    std::cin >> dayNumber;
-    
-    if (dayNumber < 0 || dayNumber > 6) {
-        std::cout << "Invalid day number!" << std::endl;
-        return 1;
-    }
-    
-    Days day = static_cast<Days>(dayNumber);
-    
-    switch (day) {
-        case Sunday:
-        case Saturday:
-            std::cout << "It's a weekend day!" << std::endl;
-            break;
-        case Monday:
-        case Tuesday:
-        case Wednesday:
-        case Thursday:
-        case Friday:
-            std::cout << "It's a weekday." << std::endl;
-            break;
-    }
-    
-    return 0;
-}</div>
-
-    <h3>8.2 Enum Class (C++11)</h3>
-
-    <div class="code-block">#include <iostream>
-using namespace std;
-
-enum class Color {
-    RED,
-    GREEN,
-    BLUE
-};
-
-enum class Size {
-    SMALL,
-    MEDIUM,
-    LARGE
-};
-
-int main() {
-    Color favoriteColor = Color::BLUE;
-    Size tshirtSize = Size::MEDIUM;
-    
-    if (favoriteColor == Color::BLUE) {
-        cout << "Your favorite color is blue!" << endl;
-    }
-    
-    if (tshirtSize == Size::MEDIUM) {
-        cout << "You wear medium size t-shirt!" << endl;
-    }
-    
-    return 0;
-}</div>
-
-    <h3>8.3 Enum dalam Praktik</h3>
-
-    <h4>Sistem Status Pesanan</h4>
-    <div class="code-block">#include <iostream>
-#include <string>
-using namespace std;
-
-enum OrderStatus {
-    PENDING = 1,
-    CONFIRMED = 2,
-    SHIPPED = 3,
-    DELIVERED = 4,
-    CANCELLED = 0
-};
-
-struct Order {
-    int id;
-    string customerName;
-    OrderStatus status;
-};
-
-string getStatusName(OrderStatus status) {
-    switch (status) {
-        case PENDING: return "Pending";
-        case CONFIRMED: return "Confirmed";
-        case SHIPPED: return "Shipped";
-        case DELIVERED: return "Delivered";
-        case CANCELLED: return "Cancelled";
-        default: return "Unknown";
-    }
-}
-
-int main() {
-    Order order1 = {1001, "John Doe", PENDING};
-    
-    cout << "=== Order Information ===" << endl;
-    cout << "Order ID: " << order1.id << endl;
-    cout << "Customer: " << order1.customerName << endl;
-    cout << "Status: " << getStatusName(order1.status) << endl;
-    
-    // Update status
-    order1.status = CONFIRMED;
-    cout << "\nStatus updated to: " << getStatusName(order1.status) << endl;
-    
-    return 0;
-}</div>
-
-    <h4>Sistem Grade dengan Enum</h4>
-    <div class="code-block">#include <iostream>
-using namespace std;
-
-enum Grade {
-    A = 90,
-    B = 80,
-    C = 70,
-    D = 60,
-    F = 0
-};
-
-Grade getGrade(int score) {
-    if (score >= A) return A;
-    else if (score >= B) return B;
-    else if (score >= C) return C;
-    else if (score >= D) return D;
-    else return F;
-}
-
-string gradeToString(Grade grade) {
-    switch (grade) {
-        case A: return "A (Excellent)";
-        case B: return "B (Good)";
-        case C: return "C (Fair)";
-        case D: return "D (Poor)";
-        case F: return "F (Fail)";
-        default: return "Invalid Grade";
-    }
-}
-
-int main() {
-    int score;
-    
-    cout << "Enter your score: ";
-    cin >> score;
-    
-    Grade studentGrade = getGrade(score);
-    
-    cout << "Your grade is: " << gradeToString(studentGrade) << endl;
-    
-    return 0;
-}</div>
-
-    <h3>8.4 Enum dengan Kombinasi Struct</h3>
-
-    <div class="code-block">#include <iostream>
-#include <string>
-using namespace std;
-
-enum VehicleType {
-    CAR,
-    MOTORCYCLE,
-    TRUCK
-};
-
-enum FuelType {
-    GASOLINE,
-    DIESEL,
-    ELECTRIC
-};
-
-struct Vehicle {
-    string brand;
-    string model;
-    VehicleType type;
-    FuelType fuel;
-    int year;
-};
-
-string vehicleTypeToString(VehicleType type) {
-    switch (type) {
-        case CAR: return "Car";
-        case MOTORCYCLE: return "Motorcycle";
-        case TRUCK: return "Truck";
-        default: return "Unknown";
-    }
-}
-
-string fuelTypeToString(FuelType fuel) {
-    switch (fuel) {
-        case GASOLINE: return "Gasoline";
-        case DIESEL: return "Diesel";
-        case ELECTRIC: return "Electric";
-        default: return "Unknown";
-    }
-}
-
-int main() {
-    Vehicle vehicles[] = {
-        {"Toyota", "Camry", CAR, GASOLINE, 2022},
-        {"Honda", "CBR600RR", MOTORCYCLE, GASOLINE, 2023},
-        {"Tesla", "Model 3", CAR, ELECTRIC, 2023}
-    };
-    
-    cout << "=== Vehicle Database ===" << endl;
-    
-    for (int i = 0; i < 3; i++) {
-        cout << "Vehicle " << (i+1) << ":" << endl;
-        cout << "  Brand: " << vehicles[i].brand << endl;
-        cout << "  Model: " << vehicles[i].model << endl;
-        cout << "  Type: " << vehicleTypeToString(vehicles[i].type) << endl;
-        cout << "  Fuel: " << fuelTypeToString(vehicles[i].fuel) << endl;
-        cout << "  Year: " << vehicles[i].year << endl;
-        cout << endl;
-    }
-    
-    return 0;
-}</div>
-
-    <div class="exercise-box">
-        <h4>Latihan Praktek</h4>
-        <ul>
-            <li>Gunakan enum dalam program</li>
-            <li>Buat program untuk mengklasifikasikan hari dalam seminggu menggunakan enum</li>
-            <li><strong>SOAL:</strong> Buatlah enum untuk grade (A, B, C, D, E) dan program yang mengkonversi nilai numerik ke grade</li>
-        </ul>
-    </div>
-
-    <div class="exercise-box">
-        <h4>Latihan Praktek Lanjutan</h4>
-        <ul>
-            <li><strong>SOAL 1:</strong> Buatlah program sistem perpustakaan dengan enum untuk:
-                <ul>
-                    <li>Status buku: AVAILABLE, BORROWED, RESERVED</li>
-                    <li>Kategori buku: FICTION, NON_FICTION, SCIENCE, HISTORY</li>
-                </ul>
-                Program harus bisa menampilkan informasi buku lengkap dengan status dan kategori.
-            </li>
-        </ul>
-    </div>
-
-    <div class="exercise-box">
-        <h4>Tantangan Enum</h4>
-        <ul>
-            <li><strong>SOAL KOMPLEKS:</strong> Buatlah sistem management restoran dengan enum:
-                <ul>
-                    <li>MenuType: APPETIZER, MAIN_COURSE, DESSERT, BEVERAGE</li>
-                    <li>OrderStatus: ORDERED, PREPARING, READY, SERVED</li>
-                    <li>PaymentMethod: CASH, CREDIT_CARD, DEBIT_CARD</li>
-                </ul>
-                Program harus:
-                <br>- Menampilkan menu berdasarkan kategori
-                <br>- Mengelola pesanan dengan status
-                <br>- Menghitung total pembayaran
-                <br>- Menampilkan laporan penjualan
-            </li>
-        </ul>
-    </div>
-
-    <h3>8.5 Keuntungan Menggunakan Enum</h3>
+    <h3>Definisi dan Penggunaan Enumerasi</h3>
 
     <div class="highlight">
-        <h4>Keuntungan Enum:</h4>
-        <ul>
-            <li><strong>Readability:</strong> Kode lebih mudah dibaca dan dipahami</li>
-            <li><strong>Type Safety:</strong> Mencegah kesalahan assignment nilai yang tidak valid</li>
-            <li><strong>Maintainability:</strong> Mudah untuk mengubah dan menambah nilai baru</li>
-            <li><strong>Documentation:</strong> Memberikan dokumentasi implisit tentang nilai yang valid</li>
-            <li><strong>Debugging:</strong> Memudahkan proses debugging dengan nama yang jelas</li>
-        </ul>
+        <p><strong>Enumerasi (Enum)</strong> adalah tipe data yang digunakan untuk menyimpan sekumpulan nilai konstan yang telah ditentukan sebelumnya. 
+        Enumerasi membantu membuat kode menjadi lebih jelas dan mudah dibaca, karena hanya memiliki nilai-nilai yang terbatas dan bermakna.</p>
     </div>
 
-    <h4>Perbandingan Tanpa dan Dengan Enum</h4>
-    <div class="code-block">// Tanpa Enum - Kurang jelas
-if (status == 1) {
-    // Apa artinya 1?
-}
+    <p>Contoh penggunaan enumerasi antara lain:</p>
+    <ul>
+        <li><strong>Status:</strong> <code>StatusKerja</code> dengan nilai <code>BEKERJA</code>, <code>MENGANGGUR</code>, <code>PENSIUN</code></li>
+        <li><strong>Kualitas Barang:</strong> <code>KualitasBarang</code> dengan nilai <code>BAIK</code>, <code>SEDANG</code>, <code>KURANG</code></li>
+        <li><strong>Hari:</strong> <code>Days</code> dengan nilai <code>Monday</code> sampai <code>Sunday</code></li>
+    </ul>
 
-// Dengan Enum - Jelas dan mudah dipahami
-if (status == PENDING) {
-    // Jelas bahwa ini adalah status pending
+    <h4>Contoh Kode 1 – Enum tanpa input pengguna</h4>
+    <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+// Enum
+enum Days { Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday };
+
+int main() {
+    // Menggunakan Enum langsung
+    Days today = Wednesday;
+
+    cout &lt;&lt; "Today is: ";
+    switch (today) {
+        case Monday: cout &lt;&lt; "Monday"; break;
+        case Tuesday: cout &lt;&lt; "Tuesday"; break;
+        case Wednesday: cout &lt;&lt; "Wednesday"; break;
+        case Thursday: cout &lt;&lt; "Thursday"; break;
+        case Friday: cout &lt;&lt; "Friday"; break;
+        case Saturday: cout &lt;&lt; "Saturday"; break;
+        case Sunday: cout &lt;&lt; "Sunday"; break;
+    }
+
+    cout &lt;&lt; endl;
+    return 0;
 }</div>
+
+    <p><strong>Penjelasan:</strong> Program di atas menggunakan enum untuk menentukan hari tertentu (Wednesday) tanpa melibatkan input dari pengguna.</p>
+
+    <h4>Contoh Kode 2 – Enum dengan input pengguna</h4>
+    <div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+// Enum
+enum Days { Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday };
+
+int main() {
+    int inputDay;
+
+    cout &lt;&lt; "Masukkan nomor hari (1-7): ";
+    cin &gt;&gt; inputDay;
+
+    if (inputDay &lt; 1 || inputDay &gt; 7) {
+        cout &lt;&lt; "Nomor hari tidak valid!" &lt;&lt; endl;
+        return 0;
+    }
+
+    Days chosenDay = static_cast&lt;Days&gt;(inputDay - 1);
+
+    cout &lt;&lt; "Anda memilih: ";
+    switch (chosenDay) {
+        case Monday: cout &lt;&lt; "Monday"; break;
+        case Tuesday: cout &lt;&lt; "Tuesday"; break;
+        case Wednesday: cout &lt;&lt; "Wednesday"; break;
+        case Thursday: cout &lt;&lt; "Thursday"; break;
+        case Friday: cout &lt;&lt; "Friday"; break;
+        case Saturday: cout &lt;&lt; "Saturday"; break;
+        case Sunday: cout &lt;&lt; "Sunday"; break;
+    }
+
+    cout &lt;&lt; endl;
+
+    if (chosenDay == Saturday || chosenDay == Sunday)
+        cout &lt;&lt; "It’s a weekend!" &lt;&lt; endl;
+    else
+        cout &lt;&lt; "It’s a weekday." &lt;&lt; endl;
+
+    return 0;
+}</div>
+
+    <div class="highlight">
+        <p><strong>Penjelasan:</strong></p>
+        <ul>
+            <li>Pengguna diminta memasukkan angka dari <strong>1</strong> hingga <strong>7</strong>.</li>
+            <li>Program menampilkan nama hari berdasarkan input tersebut.</li>
+            <li>Program juga menentukan apakah hari tersebut termasuk <strong>hari kerja</strong> atau <strong>akhir pekan</strong>.</li>
+        </ul>
+    </div>
 </section>
