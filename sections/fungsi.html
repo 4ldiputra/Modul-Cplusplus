@@ -117,4 +117,69 @@ int main() {
             <li>Gunakan input dari pengguna untuk nilai panjang dan lebar</li>
         </ul>
     </div>
+
+    <h3>9.5 Contoh Lanjutan (Fungsi dengan Perulangan, Percabangan, dan Array)</h3>
+<p>Pada contoh ini, kita akan membuat program yang menggunakan <b>fungsi</b> untuk menghitung rata-rata nilai dari beberapa data dalam array, 
+serta menampilkan <b>status kelulusan</b> dengan menggunakan <b>perulangan</b> dan <b>percabangan</b>.</p>
+
+<div class="code-block">#include &lt;iostream&gt;
+using namespace std;
+
+// Fungsi untuk menghitung rata-rata nilai
+double hitungRataRata(int nilai[], int jumlah) {
+    int total = 0;
+    for (int i = 0; i &lt; jumlah; i++) {
+        total += nilai[i];
+    }
+    return static_cast&lt;double&gt;(total) / jumlah;
+}
+
+// Prosedur untuk menampilkan hasil dan status kelulusan
+void tampilkanHasil(int nilai[], int jumlah) {
+    double rata = hitungRataRata(nilai, jumlah);
+    cout &lt;&lt; "\n=== HASIL NILAI SISWA ===" &lt;&lt; endl;
+    cout &lt;&lt; "Rata-rata nilai: " &lt;&lt; rata &lt;&lt; endl;
+
+    // Percabangan untuk menentukan status
+    if (rata &gt;= 75) {
+        cout &lt;&lt; "Status: Lulus 🎉" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Status: Tidak Lulus 😢" &lt;&lt; endl;
+    }
+}
+
+int main() {
+    int jumlah;
+    cout &lt;&lt; "Masukkan jumlah siswa: ";
+    cin &gt;&gt; jumlah;
+
+    int nilai[jumlah];
+
+    // Input nilai dengan perulangan
+    for (int i = 0; i &lt; jumlah; i++) {
+        cout &lt;&lt; "Nilai siswa ke-" &lt;&lt; i + 1 &lt;&lt; ": ";
+        cin &gt;&gt; nilai[i];
+    }
+
+    // Panggil prosedur untuk menampilkan hasil
+    tampilkanHasil(nilai, jumlah);
+    return 0;
+}</div>
+
+<p>Pada program di atas:</p>
+<ul>
+    <li><b>Array</b> digunakan untuk menyimpan nilai beberapa siswa.</li>
+    <li><b>Perulangan for</b> digunakan untuk menginput dan menghitung total nilai.</li>
+    <li><b>Percabangan if-else</b> digunakan untuk menentukan apakah siswa lulus atau tidak berdasarkan rata-rata.</li>
+</ul>
+
+<div class="exercise-box">
+    <h4>Latihan Praktek Tambahan</h4>
+    <ul>
+        <li>Buat fungsi untuk mencari nilai tertinggi dan terendah dari array nilai.</li>
+        <li>Buat prosedur untuk menampilkan semua nilai beserta posisi indeksnya.</li>
+        <li>Tampilkan juga rata-rata, nilai tertinggi, dan nilai terendah.</li>
+    </ul>
+</div>
+
 </section>

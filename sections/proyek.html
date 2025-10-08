@@ -1,10 +1,14 @@
 <section class="section">
     <h2>11. Proyek Akhir</h2>
 
-    <h3>Sistem Pengelolaan Inventaris</h3>
-    
+    <!-- ======================= PROYEK 1 ======================= -->
+    <h3>Proyek Akhir 1: Sistem Pengelolaan Inventaris</h3>
+
     <div class="highlight">
-        <p><strong>Tugas:</strong> Buatlah sistem pengelolaan inventaris menggunakan pemrograman C++ dengan fitur-fitur yang telah dipelajari.</p>
+        <p><strong>Tugas:</strong> 
+            Buatlah sistem pengelolaan inventaris menggunakan pemrograman C++ 
+            dengan fitur-fitur yang telah dipelajari.
+        </p>
     </div>
 
     <h4>Spesifikasi Proyek</h4>
@@ -27,294 +31,158 @@
             <li>Mengubah data inventaris</li>
             <li>Menampilkan data inventaris</li>
             <li>Mencari data inventaris</li>
-            <li>Mencetak data inventaris</li>
+            
         </ol>
     </div>
 
     <div class="example-box">
         <h4>Fitur Tambahan:</h4>
         <ul>
-            <li>Fitur Sorting menggunakan algoritma bubble sort</li>
-            <li>Fitur Searching menggunakan algoritma sequential search</li>
+            <li>Fitur Sorting menggunakan algoritma <strong>Bubble Sort</strong></li>
+            <li>Fitur Searching menggunakan algoritma <strong>Sequential Search</strong></li>
         </ul>
     </div>
-
-    <h4>Template Struktur Program</h4>
-    <div class="code-block">#include <iostream>
-#include <string>
-#include <vector>
-
-// Struktur untuk data inventaris
-struct Inventory {
-    std::string code;
-    std::string name;
-    int quantity;
-    std::string unit;
-    double price;
-};
-
-class InventoryManager {
-private:
-    std::vector<Inventory> items;
-
-public:
-    // Method declarations
-    void addItem();
-    void deleteItem();
-    void updateItem();
-    void displayItems();
-    void searchItem();
-    void sortItems();
-    void printReport();
-    void showMenu();
-    int findItemByCode(const std::string& code);
-};
-
-// Implementation of showMenu
-void InventoryManager::showMenu() {
-    std::cout << "\n=== SISTEM PENGELOLAAN INVENTARIS ===" << std::endl;
-    std::cout << "1. Tambah Data Inventaris" << std::endl;
-    std::cout << "2. Hapus Data Inventaris" << std::endl;
-    std::cout << "3. Ubah Data Inventaris" << std::endl;
-    std::cout << "4. Tampilkan Data Inventaris" << std::endl;
-    std::cout << "5. Cari Data Inventaris" << std::endl;
-    std::cout << "6. Urutkan Data" << std::endl;
-    std::cout << "7. Cetak Laporan" << std::endl;
-    std::cout << "0. Keluar" << std::endl;
-    std::cout << "====================================" << std::endl;
-}
-
-int main() {
-    InventoryManager manager;
-    int choice;
-    
-    do {
-        manager.showMenu();
-        std::cout << "Pilih menu: ";
-        std::cin >> choice;
-        
-        switch (choice) {
-            case 1: manager.addItem(); break;
-            case 2: manager.deleteItem(); break;
-            case 3: manager.updateItem(); break;
-            case 4: manager.displayItems(); break;
-            case 5: manager.searchItem(); break;
-            case 6: manager.sortItems(); break;
-            case 7: manager.printReport(); break;
-            case 0: std::cout << "Terima kasih!" << std::endl; break;
-            default: std::cout << "Pilihan tidak valid!" << std::endl;
-        }
-    } while (choice != 0);
-    
-    return 0;
-}</div>
 
     <div class="exercise-box">
         <h4>Petunjuk Pengerjaan:</h4>
         <ol>
-            <li>Implementasikan semua method dalam class InventoryManager</li>
-            <li>Gunakan struct untuk menyimpan data inventaris</li>
-            <li>Implementasikan algoritma sorting dan searching</li>
-            <li>Tambahkan validasi input dan error handling</li>
-            <li>Buat menu interaktif yang user-friendly</li>
-            <li>Dokumentasikan kode dengan komentar yang jelas</li>
+            <li>Implementasikan semua fungsi sesuai spesifikasi.</li>
+            <li>Gunakan <code>struct</code> dan <code>class</code> untuk pengelolaan data.</li>
+            <li>Tambahkan validasi input dan error handling.</li>
+            <li>Buat menu interaktif yang user-friendly.</li>
+            <li>Dokumentasikan kode dengan komentar yang jelas.</li>
         </ol>
     </div>
 
     <div class="highlight">
         <h4>Kriteria Penilaian:</h4>
         <ul>
-            <li><strong>Fungsionalitas (40%):</strong> Semua fitur berjalan dengan benar</li>
-            <li><strong>Algoritma (25%):</strong> Implementasi sorting dan searching</li>
-            <li><strong>Struktur Code (20%):</strong> Penggunaan struct, function, dan class</li>
-            <li><strong>User Interface (15%):</strong> Menu dan tampilan yang mudah digunakan</li>
+            <li><strong>Fungsionalitas (40%)</strong>: Semua fitur berjalan dengan benar.</li>
+            <li><strong>Algoritma (25%)</strong>: Implementasi sorting dan searching.</li>
+            <li><strong>Struktur Code (20%)</strong>: Penggunaan struct, function, dan class.</li>
+            <li><strong>User Interface (15%)</strong>: Menu dan tampilan yang mudah digunakan.</li>
         </ul>
     </div>
-
-    <h4>Contoh Implementasi Method AddItem</h4>
-    <div class="code-block">void InventoryManager::addItem() {
-    Inventory newItem;
-    
-    std::cout << "\n=== TAMBAH DATA INVENTARIS ===" << std::endl;
-    std::cout << "Masukkan kode inventaris: ";
-    std::cin >> newItem.code;
-    
-    std::cout << "Masukkan nama inventaris: ";
-    std::cin.ignore();
-    std::getline(std::cin, newItem.name);
-    
-    std::cout << "Masukkan jumlah: ";
-    std::cin >> newItem.quantity;
-    
-    std::cout << "Masukkan satuan: ";
-    std::cin >> newItem.unit;
-    
-    std::cout << "Masukkan harga: ";
-    std::cin >> newItem.price;
-    
-    items.push_back(newItem);
-    std::cout << "Data berhasil ditambahkan!" << std::endl;
-}</div>
-
-    <h4>Contoh Implementasi Method DisplayItems</h4>
-    <div class="code-block">void InventoryManager::displayItems() {
-    if (items.empty()) {
-        std::cout << "Tidak ada data inventaris!" << std::endl;
-        return;
-    }
-    
-    std::cout << "\n=== DATA INVENTARIS ===" << std::endl;
-    std::cout << "| Kode    | Nama              | Jumlah | Satuan | Harga     |" << std::endl;
-    std::cout << "|---------|-------------------|--------|--------|-----------|" << std::endl;
-    
-    for (const auto& item : items) {
-        std::cout << "| " << item.code << "   | " 
-                  << item.name << "         | " 
-                  << item.quantity << "     | " 
-                  << item.unit << "   | " 
-                  << item.price << "    |" << std::endl;
-    }
-}</div>
-
-    <h4>Contoh Implementasi Method SearchItem</h4>
-    <div class="code-block">void InventoryManager::searchItem() {
-    std::string searchCode;
-    std::cout << "Masukkan kode inventaris yang dicari: ";
-    std::cin >> searchCode;
-    
-    int index = findItemByCode(searchCode);
-    
-    if (index != -1) {
-        std::cout << "\n=== DATA DITEMUKAN ===" << std::endl;
-        std::cout << "Kode: " << items[index].code << std::endl;
-        std::cout << "Nama: " << items[index].name << std::endl;
-        std::cout << "Jumlah: " << items[index].quantity << std::endl;
-        std::cout << "Satuan: " << items[index].unit << std::endl;
-        std::cout << "Harga: " << items[index].price << std::endl;
-    } else {
-        std::cout << "Data dengan kode " << searchCode << " tidak ditemukan!" << std::endl;
-    }
-}
-
-int InventoryManager::findItemByCode(const std::string& code) {
-    for (int i = 0; i < items.size(); i++) {
-        if (items[i].code == code) {
-            return i;
-        }
-    }
-    return -1;
-}</div>
-
-    <h4>Contoh Implementasi Method SortItems</h4>
-    <div class="code-block">void InventoryManager::sortItems() {
-    int choice;
-    std::cout << "Pilih kriteria sorting:" << std::endl;
-    std::cout << "1. Berdasarkan Kode" << std::endl;
-    std::cout << "2. Berdasarkan Nama" << std::endl;
-    std::cout << "3. Berdasarkan Harga" << std::endl;
-    std::cout << "Pilihan: ";
-    std::cin >> choice;
-    
-    // Bubble Sort implementation
-    for (int i = 0; i < items.size() - 1; i++) {
-        for (int j = 0; j < items.size() - i - 1; j++) {
-            bool shouldSwap = false;
-            
-            switch (choice) {
-                case 1:
-                    shouldSwap = items[j].code > items[j + 1].code;
-                    break;
-                case 2:
-                    shouldSwap = items[j].name > items[j + 1].name;
-                    break;
-                case 3:
-                    shouldSwap = items[j].price > items[j + 1].price;
-                    break;
-            }
-            
-            if (shouldSwap) {
-                Inventory temp = items[j];
-                items[j] = items[j + 1];
-                items[j + 1] = temp;
-            }
-        }
-    }
-    
-    std::cout << "Data berhasil diurutkan!" << std::endl;
-}</div>
 
     <div class="exercise-box">
         <h4>Tugas Tambahan (Opsional):</h4>
         <ul>
-            <li>Implementasikan save/load data dari file</li>
-            <li>Tambahkan fitur backup data</li>
-            <li>Buat laporan dalam format yang lebih menarik</li>
-            <li>Implementasikan multiple sorting criteria</li>
+            <li>Implementasikan penyimpanan dan pembacaan data dari file.</li>
+            <li>Tambahkan fitur backup data.</li>
+            <li>Buat laporan dalam format CSV atau TXT.</li>
+            <li>Implementasikan multiple sorting criteria.</li>
+        </ul>
+    </div>
+
+    <hr>
+
+    <!-- ======================= PROYEK 2 ======================= -->
+    <h3>Proyek Akhir 2: Program Pengelolaan Data Karyawan dan Gaji</h3>
+
+    <div class="highlight">
+        <p><strong>Tugas:</strong> 
+            Buatlah sebuah program pengelolaan data karyawan dan gaji menggunakan bahasa pemrograman C++. 
+            Program ini dirancang untuk mengelola informasi karyawan dalam suatu perusahaan dan 
+            mengatur gaji berdasarkan posisi (jabatan) karyawan.
+        </p>
+    </div>
+
+    <h4>Spesifikasi Proyek</h4>
+
+    <div class="example-box">
+        <h4>Data Karyawan yang Harus Dikelola:</h4>
+        <ul>
+            <li>ID Karyawan</li>
+            <li>Nama Karyawan</li>
+            <li>Posisi (Jabatan)</li>
+            <li>Gaji</li>
+        </ul>
+    </div>
+
+    <div class="example-box">
+        <h4>Fungsi-fungsi yang Harus Ada:</h4>
+        <ol>
+            <li>Menambah Data Karyawan</li>
+            <li>Menghapus Data Karyawan</li>
+            <li>Update Gaji Karyawan</li>
+            <li>Menampilkan Data Karyawan dan Gaji</li>
+            <li>Mencetak Data ke File</li>
+        </ol>
+    </div>
+
+    <div class="example-box">
+        <h4>Fitur Tambahan:</h4>
+        <ul>
+            <li>Sorting data karyawan berdasarkan nama atau posisi menggunakan <strong>Bubble Sort</strong></li>
+            <li>Searching data karyawan berdasarkan ID menggunakan <strong>Binary Search</strong></li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Petunjuk Pengerjaan:</h4>
+        <ol>
+            <li>Implementasikan semua fungsi dalam class <code>EmployeeManager</code>.</li>
+            <li>Gunakan <code>struct</code> untuk menyimpan data karyawan.</li>
+            <li>Implementasikan algoritma Bubble Sort dan Binary Search.</li>
+            <li>Tambahkan validasi input dan error handling.</li>
+            <li>Buat menu interaktif yang user-friendly.</li>
+            <li>Dokumentasikan kode dengan komentar yang jelas.</li>
+        </ol>
+    </div>
+
+    <div class="highlight">
+        <h4>Kriteria Penilaian:</h4>
+        <ul>
+            <li><strong>Fungsionalitas (40%)</strong>: Semua fitur berjalan dengan benar.</li>
+            <li><strong>Algoritma (25%)</strong>: Implementasi sorting dan searching.</li>
+            <li><strong>Struktur Code (20%)</strong>: Penggunaan struct, function, dan class.</li>
+            <li><strong>User Interface (15%)</strong>: Menu dan tampilan yang mudah digunakan.</li>
+        </ul>
+    </div>
+
+    <div class="exercise-box">
+        <h4>Tugas Tambahan (Opsional):</h4>
+        <ul>
+            <li>Implementasikan penyimpanan dan pembacaan data dari file.</li>
+            <li>Tambahkan fitur backup data karyawan.</li>
+            <li>Tambahkan laporan dalam format CSV atau TXT.</li>
+            <li>Implementasikan login sederhana untuk admin.</li>
         </ul>
     </div>
 
     <div class="exercise-box">
         <h4>Langkah-langkah Pengumpulan:</h4>
         <ol>
-            <li>Lengkapi semua method yang belum diimplementasi</li>
-            <li>Test semua fitur untuk memastikan bekerja dengan benar</li>
-            <li>Tambahkan error handling dan validasi input</li>
-            <li>Buat dokumentasi penggunaan program</li>
-            <li>Siapkan data sample untuk testing</li>
-            <li>Buat screenshot hasil running program</li>
+            <li>Lengkapi semua fungsi yang belum diimplementasi.</li>
+            <li>Test semua fitur untuk memastikan bekerja dengan benar.</li>
+            <li>Tambahkan validasi input dan error handling.</li>
+            <li>Buat dokumentasi penggunaan program.</li>
+            <li>Siapkan data sample untuk testing.</li>
+            <li>Buat screenshot hasil running program.</li>
         </ol>
     </div>
 
     <div class="highlight">
         <h4>Bonus Features (Nilai Tambah):</h4>
         <ul>
-            <li>Implementasi file I/O untuk menyimpan data</li>
-            <li>Fitur export ke format CSV atau TXT</li>
-            <li>Validasi input yang komprehensif</li>
-            <li>Multiple search criteria</li>
-            <li>Statistics dan reporting yang detail</li>
-            <li>User authentication sederhana</li>
+            <li>Export data ke file CSV atau TXT.</li>
+            <li>Implementasi Binary Search dan Bubble Sort yang efisien.</li>
+            <li>Statistik gaji berdasarkan posisi karyawan.</li>
+            <li>Validasi input yang komprehensif.</li>
+            <li>User authentication sederhana.</li>
         </ul>
     </div>
 
-    <h4>Template Implementasi Lengkap</h4>
-    <div class="code-block">// Lengkapi implementasi berikut:
-
-void InventoryManager::deleteItem() {
-    // TODO: Implementasikan fungsi hapus data
-    // 1. Minta input kode inventaris
-    // 2. Cari data berdasarkan kode
-    // 3. Hapus data jika ditemukan
-    // 4. Tampilkan pesan sukses/gagal
-}
-
-void InventoryManager::updateItem() {
-    // TODO: Implementasikan fungsi update data
-    // 1. Minta input kode inventaris
-    // 2. Cari data berdasarkan kode
-    // 3. Tampilkan data lama
-    // 4. Minta input data baru
-    // 5. Update data
-}
-
-void InventoryManager::printReport() {
-    // TODO: Implementasikan fungsi cetak laporan
-    // 1. Hitung total item
-    // 2. Hitung total nilai inventaris
-    // 3. Tampilkan statistik lengkap
-    // 4. Buat format laporan yang rapi
-}</div>
-
     <div class="exercise-box">
         <h4>Selamat!</h4>
-        <p>Anda telah menyelesaikan semua materi Pemrograman Dasar C++! Proyek akhir ini akan menguji pemahaman Anda tentang:</p>
+        <p>Anda telah menyelesaikan seluruh materi Pemrograman Dasar C++. 
+        Proyek akhir ini akan menguji pemahaman Anda tentang:</p>
         <ul>
             <li>Struktur data (Struct)</li>
             <li>Array dan Vector</li>
             <li>Fungsi dan Class</li>
             <li>Algoritma Sorting & Searching</li>
-            <li>Input/Output</li>
-            <li>Control Flow (if, switch, loops)</li>
+            <li>File I/O dan Control Flow</li>
         </ul>
         <p>Semoga sukses dengan proyek Anda!</p>
     </div>
